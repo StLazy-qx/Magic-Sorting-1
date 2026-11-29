@@ -13,7 +13,7 @@
     false,
     false
   ],
-  "idSave": 273,
+  "idSave": 282,
   "MainPoints": 2000,
   "ActualRoundNumber": 1,
   "SavedGameMode": 1,
@@ -45,22 +45,22 @@
     {
       "GameMode": 1,
       "RoundIndex": 4,
-      "Rating": 1
+      "Rating": 2
     },
     {
       "GameMode": 1,
       "RoundIndex": 5,
-      "Rating": 2
+      "Rating": 1
     },
     {
       "GameMode": 1,
       "RoundIndex": 6,
-      "Rating": 2
+      "Rating": 3
     },
     {
       "GameMode": 2,
       "RoundIndex": 1,
-      "Rating": 1
+      "Rating": 2
     },
     {
       "GameMode": 2,
@@ -95,10 +95,10 @@
       "(Easy, 1)": 1,
       "(Easy, 2)": 2,
       "(Easy, 3)": 2,
-      "(Easy, 4)": 1,
-      "(Easy, 5)": 2,
-      "(Easy, 6)": 2,
-      "(Medium, 1)": 1,
+      "(Easy, 4)": 2,
+      "(Easy, 5)": 1,
+      "(Easy, 6)": 3,
+      "(Medium, 1)": 2,
       "(Medium, 2)": 3,
       "(Easy, 0)": 2
     }

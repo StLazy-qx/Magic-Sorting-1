@@ -708852,7 +708852,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _columnPool: {fileID: 1057368338}
   _colorPool: {fileID: 1086977960}
-  _colorMixView: {fileID: 0}
+  _colorMixView: {fileID: 2052286822}
 --- !u!1 &1893199923
 GameObject:
   m_ObjectHideFlags: 0
@@ -814621,7 +814621,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _countText: {fileID: 855196495}
-  _colorImage: {fileID: 79542499}
+  _colorImage: {fileID: 411608045}
 --- !u!114 &2052286823
 MonoBehaviour:
   m_ObjectHideFlags: 0

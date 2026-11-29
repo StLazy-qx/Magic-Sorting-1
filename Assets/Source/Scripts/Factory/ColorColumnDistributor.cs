@@ -16,12 +16,12 @@ namespace Assets.Source.Scripts.Factory
 
         [SerializeField] private MagicColumnPool _columnPool;
         [SerializeField] private EntryListColorPool _colorPool;
-        [SerializeField] private ColorMixView _colorMixView;
 
         private int _countMixColors;
         private bool _isTargetAssigned;
         private ColorRecipes _colorRecipes;
         private ColorConverter _colorConverter;
+        private ColorMixView _colorMixView;
         private HashSet<IColorStrategy> _roundColors;
 
         public bool HasTarget => _isTargetAssigned;
@@ -48,6 +48,14 @@ namespace Assets.Source.Scripts.Factory
             _colorRecipes    = colorRecipes;
             TargetColor      = default;
             _isTargetAssigned = false;
+        }
+
+        public void SetColorMixView(ColorMixView colorMixView)
+        {
+            if (colorMixView == null)
+                throw new ArgumentNullException(nameof(colorMixView));
+
+            _colorMixView = colorMixView;
         }
 
         public void Distribute()

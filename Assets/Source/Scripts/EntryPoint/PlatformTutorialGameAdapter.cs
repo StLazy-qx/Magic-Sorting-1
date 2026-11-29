@@ -36,12 +36,6 @@ namespace Assets.Source.Scripts.EntryPoint
         [SerializeField] private FinalGameSession _finalGameSession;
         [SerializeField] private ClickModeSwitcher _clickModeSwitcher;
 
-        public void Initialize()
-        {
-            ValidateRequiredDependencies();
-            InitializeBase();
-        }
-
         protected override void OnMobileSelected()
         {
             _magicCellsFactory.SetCellPrefab(_magicCellMobile);
@@ -60,7 +54,7 @@ namespace Assets.Source.Scripts.EntryPoint
             _clickModeSwitcher.SetModeButtons(_reverseButtonViewDesktop);
         }
 
-        private void ValidateRequiredDependencies()
+        protected override void ValidateAdapterDependencies()
         {
             if (_desktopObjectsPosition == null)
                 throw new ArgumentNullException(nameof(_desktopObjectsPosition));

@@ -1,4 +1,6 @@
 ﻿using Assets.Source.Scripts.EntryPoint;
+using Assets.Source.Scripts.Extensions;
+using Assets.Source.Scripts.Language;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,10 +20,14 @@ namespace Assets.Source.Scripts.Composition_Root
         public bool IsInitialized => _isInitialized;
         protected IReadOnlyList<IObjectInitilizable> InitializableObjects => _initializableObjects;
 
+        protected abstract BasePlatformAdapter PlatformAdapter { get; }
+        protected LanguageSetter SceneLanguageSetter { get; private set; }
+
         protected virtual void Awake()
         {
             ValidateDependencies();
             CollectInitializableObjects();
+            InitializePlatform();
             InitializeSceneDependenciesSync();
             StartCoroutine(RunPipeline());
         }
@@ -35,6 +41,14 @@ namespace Assets.Source.Scripts.Composition_Root
             _isInitialized = true;
 
             OnPipelineCompleted();
+        }
+
+        private void InitializePlatform()
+        {
+            Guard.NotNull(PlatformAdapter, nameof(PlatformAdapter));
+
+            SceneLanguageSetter = new LanguageSetter();
+            PlatformAdapter.Initialize(SceneLanguageSetter);
         }
 
         protected abstract void ValidateDependencies();
@@ -68,7 +82,7 @@ namespace Assets.Source.Scripts.Composition_Root
 
         protected void AddInitializable(IObjectInitilizable obj)
         {
-            if (obj != null && 
+            if (obj != null &&
                 _initializableObjects.Contains(obj) == false)
                 _initializableObjects.Add(obj);
         }

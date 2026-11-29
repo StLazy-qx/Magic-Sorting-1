@@ -2,8 +2,6 @@
 using Assets.Source.Scripts.Factory;
 using Assets.Source.Scripts.Game_Modes;
 using Assets.Source.Scripts.Game_Progress;
-using Assets.Source.Scripts.GameBehaviour;
-using Assets.Source.Scripts.Language;
 using Assets.Source.Scripts.Player;
 using System.Collections;
 using UnityEngine;
@@ -19,10 +17,10 @@ namespace Assets.Source.Scripts.Composition_Root
         [SerializeField] private MainMenuPanelsPresenter _modePanelsPresenter;
         [SerializeField] private RoundProgressDisplay _roundProgressDisplay;
 
-        private LanguageSetter _languageSetter;
-
         [Inject] private PlayerProgress _playerProgress;
         [Inject] private IGameModeDataProvider _gameModeDataProvider;
+
+        protected override BasePlatformAdapter PlatformAdapter => _platformSetter;
 
         protected override void ValidateDependencies()
         {
@@ -35,15 +33,12 @@ namespace Assets.Source.Scripts.Composition_Root
 
         protected override void InitializeSceneDependenciesSync()
         {
-            _languageSetter = new LanguageSetter();
-
 #if UNITY_EDITOR
             // Полное имя: в билде namespace DebugTools не существует, обычный using сломал бы сборку
             Assets.Source.Scripts.DebugTools.DebugSavesSeeder.SeedRatingsForAllRounds(_gameModeDataProvider);
 #endif
             // Меню каждый раз перечитывает снимок из сейва (после игры он устаревает)
             _playerProgress.Reload();
-            _platformSetter.Initialize(_languageSetter);
             _modePanelsPresenter.Initialize();
             _roundProgressDisplay.Initialize();
         }

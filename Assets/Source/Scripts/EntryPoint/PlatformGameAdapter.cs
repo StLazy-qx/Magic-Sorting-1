@@ -40,12 +40,6 @@ namespace Assets.Source.Scripts.EntryPoint
         [SerializeField] private ClickModeSwitcher _clickModeSwitcher;
         [SerializeField] private TutorialMatchHighlighter _seeker;
 
-        public void Initialize()
-        {
-            ValidateRequiredDependencies();
-            InitializeBase();
-        }
-
         protected override void OnMobileSelected()
         {
             _magicCellsFactory.SetCellPrefab(_magicCellMobile);
@@ -66,7 +60,7 @@ namespace Assets.Source.Scripts.EntryPoint
             _seeker.SetButtonRewarded(_rewardedIconDesktop, _reverseButtonDesktop);
         }
 
-        private void ValidateRequiredDependencies()
+        protected override void ValidateAdapterDependencies()
         {
             if (_desktopObjectsPosition == null)
                 throw new ArgumentNullException(nameof(_desktopObjectsPosition));
@@ -83,6 +77,9 @@ namespace Assets.Source.Scripts.EntryPoint
             if (_desktopEndRoundPanel == null)
                 throw new ArgumentNullException(nameof(_desktopEndRoundPanel));
 
+            if (_desktopEndModePanel == null)
+                throw new ArgumentNullException(nameof(_desktopEndModePanel));
+
             if (_colorColumnDistributor == null)
                 throw new ArgumentNullException(nameof(_colorColumnDistributor));
 
@@ -91,9 +88,6 @@ namespace Assets.Source.Scripts.EntryPoint
 
             if (_colorMixViewMobile == null)
                 throw new ArgumentNullException(nameof(_colorMixViewMobile));
-
-            if (_desktopEndModePanel == null)
-                throw new ArgumentNullException(nameof(_desktopEndModePanel));
 
             if (_vesselRoundController == null)
                 throw new ArgumentNullException(nameof(_vesselRoundController));

@@ -1,10 +1,6 @@
 ﻿using Assets.Source.Scripts.ActionsHandlers;
 using Assets.Source.Scripts.Colorize;
-using Assets.Source.Scripts.EntryPoint;
-using Assets.Source.Scripts.Extensions;
 using Assets.Source.Scripts.Factory;
-using Assets.Source.Scripts.GameBehaviour;
-using Assets.Source.Scripts.GameDifficulty;
 using Assets.Source.Scripts.InteractiveObjects;
 using Assets.Source.Scripts.MagicCells;
 using Assets.Source.Scripts.Player;
@@ -15,7 +11,6 @@ namespace Assets.Source.Scripts.Composition_Root
     public class GameSessionCompositionRoot : SessionCompositionRootBase
     {
         [Header("Game scene")]
-        [SerializeField] private PlatformGameAdapter _platformGameAdapter;
         [SerializeField] private StoreItemFactory _storeItemFactory;
         [SerializeField] private MagicMixer _magicMixer;
         [SerializeField] private MagicCellRouter _magicCellRouter;
@@ -27,7 +22,6 @@ namespace Assets.Source.Scripts.Composition_Root
         protected override void ValidateSessionDependencies()
         {
             Validator.AllNotNull(
-                (_platformGameAdapter, nameof(_platformGameAdapter)),
                 (_storeItemFactory, nameof(_storeItemFactory)),
                 (_magicMixer, nameof(_magicMixer)),
                 (_magicCellRouter, nameof(_magicCellRouter)),
@@ -36,7 +30,6 @@ namespace Assets.Source.Scripts.Composition_Root
 
         protected override void InitializeSessionSync()
         {
-            _platformGameAdapter.Initialize();
             _magicMixer.Initialize(ColorContext.Recipes, ColorContext.Converter);
         }
 

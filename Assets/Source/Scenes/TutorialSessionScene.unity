@@ -391072,6 +391072,8 @@ MonoBehaviour:
   _soundSetter: {fileID: 908648324}
   _mobileAudioViewHandler: {fileID: 1451547152}
   _desktopAudioViewHandler: {fileID: 596908888}
+  _desktopLanguageView: {fileID: 0}
+  _mobileLanguageView: {fileID: 0}
   _desktopObjectsPosition: {fileID: 1009920591}
   _mobileObjectsPosition: {fileID: 1009920591}
   _finalMatchPanelDesktop: {fileID: 1917943191}
@@ -391108,11 +391110,11 @@ MonoBehaviour:
   - {fileID: 908648324}
   - {fileID: 2066365334}
   - {fileID: 460316045}
+  _platformSetter: {fileID: 1009920596}
   _colorRandomizer: {fileID: 1009920594}
   _levelCounter: {fileID: 1139587302}
   _roundTracker: {fileID: 1999467322}
   _gameHandler: {fileID: 392530556}
-  _platformSetter: {fileID: 1009920596}
 --- !u!1 &1012964950
 GameObject:
   m_ObjectHideFlags: 0
@@ -708852,7 +708854,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _columnPool: {fileID: 1057368338}
   _colorPool: {fileID: 1086977960}
-  _colorMixView: {fileID: 2052286822}
 --- !u!1 &1893199923
 GameObject:
   m_ObjectHideFlags: 0

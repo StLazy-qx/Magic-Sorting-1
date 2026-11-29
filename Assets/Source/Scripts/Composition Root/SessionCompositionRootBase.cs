@@ -7,13 +7,13 @@ using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Zenject;
 
 namespace Assets.Source.Scripts.Composition_Root
 {
     public abstract class SessionCompositionRootBase : CompositionRootBase
     {
+        [SerializeField] private BasePlatformAdapter _platformSetter;
         [SerializeField] private ColorRandomizer _colorRandomizer;
         [SerializeField] private LevelCounter _levelCounter;
         [SerializeField] private RoundSequenceTracker _roundTracker;
@@ -25,6 +25,7 @@ namespace Assets.Source.Scripts.Composition_Root
         public ColorRecipes ColorRecipes => ColorContext?.Recipes;
         public ColorConverter ColorConverter => ColorContext?.Converter;
 
+        protected override BasePlatformAdapter PlatformAdapter => _platformSetter;
         protected PlayerProgress Progress => _playerProgress;
         protected BaseGameHandler GameHandler => _gameHandler;
 
@@ -43,6 +44,7 @@ namespace Assets.Source.Scripts.Composition_Root
         protected sealed override void ValidateDependencies()
         {
             Validator.AllNotNull(
+                (_platformSetter, nameof(_platformSetter)),
                 (_colorRandomizer, nameof(_colorRandomizer)),
                 (_levelCounter, nameof(_levelCounter)),
                 (_roundTracker, nameof(_roundTracker)),
@@ -59,9 +61,9 @@ namespace Assets.Source.Scripts.Composition_Root
                 ColorContext.Catalog,
                 ColorContext.Converter,
                 ColorContext.Recipes);
-
-            _gameHandler.SetColorContext(ColorContext.Recipes, ColorContext.Converter);
-
+            _gameHandler.SetColorContext(
+                ColorContext.Recipes,
+                ColorContext.Converter);
             InitializeSessionSync();
         }
 

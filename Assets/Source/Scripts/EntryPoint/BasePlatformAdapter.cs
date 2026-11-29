@@ -6,6 +6,9 @@ using UnityEngine;
 using YG;
 using Assets.Source.Scripts.UI.StoreView;
 using Assets.Source.Scripts.Extensions;
+using Assets.Source.Scripts.UI.LanguageView;
+using Assets.Source.Scripts.Language;
+using System;
 
 namespace Assets.Source.Scripts.EntryPoint
 {
@@ -24,31 +27,45 @@ namespace Assets.Source.Scripts.EntryPoint
         [SerializeField] private SoundSetter _soundSetter;
         [SerializeField] private VolumeSliderViewHandler _mobileAudioViewHandler;
         [SerializeField] private VolumeSliderViewHandler _desktopAudioViewHandler;
+        [Header("Language Panels")]
+        [SerializeField] private LanguageView _desktopLanguageView;
+        [SerializeField] private LanguageView _mobileLanguageView;
 
-        protected void InitializeBase()
+        private LanguageSetter _languageSetter;
+
+        public void Initialize(LanguageSetter languageSetter)
         {
+            if (languageSetter == null)
+                throw new ArgumentNullException(nameof(languageSetter));
+
+            _languageSetter = languageSetter;
+
             ValidateRequiredObjects();
+            ValidateAdapterDependencies();
+
             MobileCanvas.Disable();
             DesktopCanvas.Disable();
 
             if (YG2.envir.isMobile)
             {
                 UseMobileMode();
-                Guard.NotNull(_mobileAudioViewHandler, 
+                Guard.NotNull(_mobileAudioViewHandler,
                     nameof(_mobileAudioViewHandler));
-                ItemFactory.Initialize(MobileContent, 
+                ItemFactory.Initialize(MobileContent,
                     MobileSelectItemPresenter);
                 _soundSetter.ApplyAudioHandler(_mobileAudioViewHandler);
+                _mobileLanguageView.Initialize(_languageSetter);
                 OnMobileSelected();
             }
             else
             {
                 UseDesktopMode();
-                Guard.NotNull(_desktopAudioViewHandler, 
+                Guard.NotNull(_desktopAudioViewHandler,
                     nameof(_desktopAudioViewHandler));
-                ItemFactory.Initialize(DesktopContent, 
+                ItemFactory.Initialize(DesktopContent,
                     DesktopSelectItemPresenter);
                 _soundSetter.ApplyAudioHandler(_desktopAudioViewHandler);
+                _desktopLanguageView.Initialize(_languageSetter);
                 OnDesktopSelected();
             }
         }
@@ -63,6 +80,8 @@ namespace Assets.Source.Scripts.EntryPoint
             DesktopCanvas.Enable();
         }
 
+        protected virtual void ValidateAdapterDependencies() { }
+
         protected abstract void OnMobileSelected();
 
         protected abstract void OnDesktopSelected();
@@ -74,11 +93,13 @@ namespace Assets.Source.Scripts.EntryPoint
             Guard.NotNull(ItemFactory, nameof(ItemFactory));
             Guard.NotNull(MobileContent, nameof(MobileContent));
             Guard.NotNull(DesktopContent, nameof(DesktopContent));
-            Guard.NotNull(DesktopSelectItemPresenter, 
+            Guard.NotNull(DesktopSelectItemPresenter,
                 nameof(DesktopSelectItemPresenter));
-            Guard.NotNull(MobileSelectItemPresenter, 
+            Guard.NotNull(MobileSelectItemPresenter,
                 nameof(MobileSelectItemPresenter));
             Guard.NotNull(_soundSetter, nameof(_soundSetter));
+            Guard.NotNull(_desktopLanguageView, nameof(_desktopLanguageView));
+            Guard.NotNull(_mobileLanguageView, nameof(_mobileLanguageView));
         }
     }
 }

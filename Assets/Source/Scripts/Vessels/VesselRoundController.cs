@@ -154,6 +154,7 @@ namespace Assets.Source.Scripts.Vessels
             if (mode == GameMode.Tutorial)
             {
                 _finalGame.ShowTutorialPanel();
+
                 return;
             }
 

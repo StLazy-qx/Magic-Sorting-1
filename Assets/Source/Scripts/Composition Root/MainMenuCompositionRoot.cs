@@ -38,6 +38,7 @@ namespace Assets.Source.Scripts.Composition_Root
             Assets.Source.Scripts.DebugTools.DebugSavesSeeder.SeedRatingsForAllRounds(_gameModeDataProvider);
 #endif
             // Меню каждый раз перечитывает снимок из сейва (после игры он устаревает)
+
             _playerProgress.Reload();
             _modePanelsPresenter.Initialize();
             _roundProgressDisplay.Initialize();

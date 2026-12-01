@@ -1,16 +1,16 @@
 ﻿using Assets.Source.Scripts.UI.GamePanel;
 using DG.Tweening;
-using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Source.Scripts.UI.Tutorial
 {
     public class MageDescribingColorsPanels : MonoBehaviour
     {
-        [Header("Panels")]
         [SerializeField] private Panel _firstPanel;
         [SerializeField] private Panel _secondPanel;
-        [Header("Timing")]
+        [SerializeField] private Image _firstIconMage;
+        [SerializeField] private Image _secondIconMage;
         [SerializeField, Min(0f)] private float _displayDuration = 3f;
         [SerializeField, Min(0.01f)] private float _fadeDuration = 0.35f;
 
@@ -19,10 +19,10 @@ namespace Assets.Source.Scripts.UI.Tutorial
 
         private void Awake()
         {
-            if (_firstPanel == null || _secondPanel == null)
+            if (_firstPanel == null || _secondPanel == null || _firstIconMage == null || _secondIconMage == null)
             {
-                Debug.LogError($"{nameof(MageDescribingColorsPanels)}: панели не назначены в инспекторе", this);
                 enabled = false;
+
                 return;
             }
 
@@ -30,8 +30,8 @@ namespace Assets.Source.Scripts.UI.Tutorial
 
             if (_firstPanelGroup == null)
             {
-                Debug.LogError($"{nameof(MageDescribingColorsPanels)}: на {_firstPanel.name} нет CanvasGroup", this);
                 enabled = false;
+
                 return;
             }
 
@@ -40,6 +40,7 @@ namespace Assets.Source.Scripts.UI.Tutorial
                 .SetRecyclable(true)
                 .AppendInterval(_displayDuration)
                 .Append(_firstPanelGroup.DOFade(0f, _fadeDuration).SetEase(Ease.Linear))
+                .Join(_firstIconMage.DOFade(0f, _fadeDuration).SetEase(Ease.Linear))
                 .OnComplete(SwitchToSecondPanel)
                 .Pause();
         }
@@ -57,24 +58,43 @@ namespace Assets.Source.Scripts.UI.Tutorial
                 return;
 
             _secondPanel.Close();
+            _secondIconMage.gameObject.SetActive(false);
 
             _firstPanelGroup.alpha = 1f;
 
+            SetAlpha(_firstIconMage, 1f);
             _firstPanel.Open();
+            _firstIconMage.gameObject.SetActive(true);
             _sequence.Restart();
         }
 
         public void Stop()
         {
+            if (_sequence == null)
+                return;
+
             _sequence.Pause();
+
             _firstPanel.Close();
             _secondPanel.Close();
+            _firstIconMage.gameObject.SetActive(false);
+            _secondIconMage.gameObject.SetActive(false);
         }
 
         private void SwitchToSecondPanel()
         {
             _firstPanel.Close();
+            _firstIconMage.gameObject.SetActive(false);
+            SetAlpha(_secondIconMage, 1f);
             _secondPanel.Open();
+            _secondIconMage.gameObject.SetActive(true);
+        }
+
+        private static void SetAlpha(Image image, float alpha)
+        {
+            Color color = image.color;
+            color.a = alpha;
+            image.color = color;
         }
     }
 }

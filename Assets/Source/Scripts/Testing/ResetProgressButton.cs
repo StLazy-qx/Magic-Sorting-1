@@ -34,15 +34,13 @@ namespace Assets.Source.Scripts.Testing
 
         private void OnButtonClicked()
         {
-            //YG2.saves.ResetProgress();
+            YG2.saves.ResetProgress();
 
-            //if (_resetLeaderboard && YG2.isSDKEnabled)
-            //    YG2.SetLeaderboard(LeaderboardName, 0);
+            if (_resetLeaderboard && YG2.isSDKEnabled)
+                YG2.SetLeaderboard(LeaderboardName, 0);
 
-            Debug.Log("Прогресс и очки сброшены.");
-
-            //if (_reloadSceneAfterReset)
-            //    SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            if (_reloadSceneAfterReset)
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 }

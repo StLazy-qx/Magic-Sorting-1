@@ -68,7 +68,9 @@ namespace Assets.Source.Scripts.Factory
             while (TryGetRandomColumnWithSpace(out MagicColumn column))
             {
                 ColorEntry colorEntry = _colorPool.Get();
-                if (colorEntry == null) break;
+
+                if (colorEntry == null) 
+                    break;
 
                 Color color = colorEntry.ConsumeColor();
 
@@ -86,8 +88,6 @@ namespace Assets.Source.Scripts.Factory
                     column.AddCell(color);
                 }
             }
-
-            Debug.Log("После этого должнен включиться текст");
 
             _mageDescribingColors.Play();
         }

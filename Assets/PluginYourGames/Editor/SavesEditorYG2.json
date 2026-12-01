@@ -13,8 +13,8 @@
     false,
     false
   ],
-  "idSave": 343,
-  "MainPoints": 3160,
+  "idSave": 349,
+  "MainPoints": 3560,
   "ActualRoundNumber": 1,
   "SavedGameMode": 1,
   "MasterVolume": 0.0682953745,
@@ -77,7 +77,7 @@
     "HasSavedMode": true
   },
   "Score": {
-    "Points": 3160
+    "Points": 3560
   },
   "Round": {
     "ActualRoundNumber": 1
@@ -103,6 +103,6 @@
       "(Easy, 0)": 2
     }
   },
-  "Points": 3160,
+  "Points": 3560,
   "EquippedItemIdentifier": "22222"
 }

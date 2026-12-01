@@ -1,12 +1,14 @@
 ﻿using Assets.Source.Scripts.InteractiveObjects;
 using Assets.Source.Scripts.Pool;
+using Assets.Source.Scripts.UI.Color_Mix_View;
+using Assets.Source.Scripts.UI.Tutorial;
+using Assets.Source.Scripts.Colorize;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using Random = UnityEngine.Random;
-using Assets.Source.Scripts.Colorize;
 using System;
-using Assets.Source.Scripts.UI.Color_Mix_View;
+
 
 namespace Assets.Source.Scripts.Factory
 {
@@ -16,6 +18,7 @@ namespace Assets.Source.Scripts.Factory
 
         [SerializeField] private MagicColumnPool _columnPool;
         [SerializeField] private EntryListColorPool _colorPool;
+        [SerializeField] private MageDescribingColorsPanels _mageDescribingColors;
 
         private int _countMixColors;
         private bool _isTargetAssigned;
@@ -69,9 +72,13 @@ namespace Assets.Source.Scripts.Factory
 
                 Color color = colorEntry.ConsumeColor();
 
-                if (TryMixColor(color, out Color firstColor, out Color secondColor))
+                if (TryMixColor(
+                    color, 
+                    out Color firstColor, 
+                    out Color secondColor))
                 {
                     column.AddCell(firstColor, secondColor);
+
                     _countMixColors--;
                 }
                 else
@@ -79,6 +86,10 @@ namespace Assets.Source.Scripts.Factory
                     column.AddCell(color);
                 }
             }
+
+            Debug.Log("После этого должнен включиться текст");
+
+            _mageDescribingColors.Play();
         }
 
         private bool ShouldMixColor()

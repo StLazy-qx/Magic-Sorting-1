@@ -87,116 +87,22 @@ namespace YG
             _saveCoordinator = null;
         }
 
+        public void ResetProgress()
+        {
+            MainPoints = 0;
+            ActualRoundNumber = 0;
+            SavedGameMode = 0;
+            EquippedItem = null;
+
+            PurchasedItemIdentifiers.Clear();
+            RoundRatingEntries.Clear();
+
+            _roundRatingSection?.Rebuild();
+
+            YG2.SaveProgress();
+        }
+
         private void OnApplicationQuit()
             => _saveCoordinator?.FlushAll();
     }
 }
-
-//namespace YG
-//{
-//    public partial class SavesYG
-//    {
-//        private const float BeginVolume = 0.5f;
-
-//        public int MainPoints;
-//        public int ActualRoundNumber;
-//        public int SavedGameMode = 0;
-//        public float MasterVolume = BeginVolume;
-//        public float AmbientVolume = BeginVolume;
-//        public float EffectVolume = BeginVolume;
-//        public string EquippedItem;
-//        public string SavedLanguage;
-//        public List<string> ItemIDs = new();
-//        public List<RoundRatingEntry> RoundRatingEntries = new();
-//        private GameModeSection _mode;
-//        private ScoreSection _score;
-//        private RoundSection _round;
-//        private AudioSettingsSection _audio;
-//        private InventorySection _inventory;
-//        private LanguageSection _language;
-//        private RoundRatingSection _roundRatings;
-
-//        public GameModeSection Mode => _mode ??= new GameModeSection(this);
-//        public ScoreSection Score => _score ??= new ScoreSection(this);
-//        public RoundSection Round => _round ??= new RoundSection(this);
-//        public AudioSettingsSection Audio => _audio ??= new AudioSettingsSection(this);
-//        public InventorySection Inventory => _inventory ??= new InventorySection(this);
-//        public LanguageSection Language => _language ??= new LanguageSection(this);
-//        public RoundRatingSection RoundRatings => _roundRatings ??= new RoundRatingSection(this);
-
-//        public int Points => Score.Points;
-//        public string EquippedItemID => Inventory.EquippedItemID;
-
-//        public void EnableAutoSaveOnExit()
-//        {
-//            Application.quitting += OnApplicationQuit;
-//        }
-
-//        public void DisableAutoSaveOnExit()
-//        {
-//            Application.quitting -= OnApplicationQuit;
-//        }
-
-//        public void SaveScore(int points)
-//            => Score.SaveScore(points);
-
-//        public void DecreaseScore(int points)
-//            => Score.DecreaseScore(points);
-
-//        public void AddItem(string itemID)
-//            => Inventory.AddItem(itemID);
-
-//        public void SaveEquippedItem(string itemID)
-//            => Inventory.SaveEquippedItem(itemID);
-
-//        public IReadOnlyList<string> GetPurchasedItems()
-//            => Inventory.GetPurchasedItems();
-
-//        public void SaveRoundNumber(int number)
-//            => Round.SaveRoundNumber(number);
-
-//        public int GetRoundNumber()
-//            => Round.GetRoundNumber();
-
-//        public void SaveMasterVolume(float value)
-//            => Audio.SaveMasterVolume(value);
-
-//        public void SaveAmbientVolume(float value)
-//            => Audio.SaveAmbientVolume(value);
-
-//        public void SaveEffectVolume(float value)
-//            => Audio.SaveEffectVolume(value);
-
-//        public void ForceSaveAudio()
-//            => Audio.ForceSaver();
-
-//        public void SaveLanguage(string language)
-//            => Language.SaveLanguage(language);
-
-//        public void SaveMode(GameMode mode)
-//            => Mode.SaveMode(mode);
-
-//        public GameMode LoadMode()
-//            => Mode.LoadMode();
-
-//        public bool HasSavedMode
-//            => Mode.HasSavedMode;
-
-//        public RoundRating GetRoundRating(GameMode mode, int roundIndex)
-//            => RoundRatings.Get(mode, roundIndex);
-
-//        public bool TryGetRoundRating(GameMode mode, int roundIndex, out RoundRating rating)
-//            => RoundRatings.TryGet(mode, roundIndex, out rating);
-
-//        public void SaveRoundRating(GameMode mode, int roundIndex, RoundRating rating, bool keepBest = true)
-//            => RoundRatings.Save(mode, roundIndex, rating, keepBest);
-
-//        public Dictionary<int, RoundRating> GetRoundRatingsForMode(GameMode mode)
-//            => RoundRatings.GetRatingsForMode(mode);
-//        private void OnApplicationQuit()
-//        {
-//            Audio.ForceSaver();
-//            YG2.SaveProgress();
-//        }
-//    }
-//}

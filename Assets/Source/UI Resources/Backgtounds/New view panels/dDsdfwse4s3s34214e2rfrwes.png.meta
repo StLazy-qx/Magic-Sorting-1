@@ -139,10 +139,10 @@ TextureImporter:
       name: dDsdfwse4s3s34214e2rfrwes_2
       rect:
         serializedVersion: 2
-        x: 1124
-        y: 825
-        width: 395
-        height: 154
+        x: 1081
+        y: 830
+        width: 436
+        height: 165
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -160,10 +160,10 @@ TextureImporter:
       name: dDsdfwse4s3s34214e2rfrwes_3
       rect:
         serializedVersion: 2
-        x: 55
-        y: 89
-        width: 1420
-        height: 700
+        x: 39
+        y: 69
+        width: 1457
+        height: 683
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -225,7 +225,7 @@ TextureImporter:
         serializedVersion: 2
         x: 1512
         y: 0
-        width: 24
+        width: 23
         height: 18
       alignment: 0
       pivot: {x: 0.5, y: 0.5}

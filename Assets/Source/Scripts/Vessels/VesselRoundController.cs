@@ -164,7 +164,8 @@ namespace Assets.Source.Scripts.Vessels
 
         private void CompleteRoundWithRating()
         {
-            RoundRating rating = RoundRankCalculator.Calculate(
+            RoundRankCalculator rankCalculator = new();
+            RoundRating rating = rankCalculator.Calculate(
                 _roundScore, _tracker.TotalCount);
 
             _wallet.ConfirmPoints();

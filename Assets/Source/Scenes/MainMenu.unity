@@ -435854,7 +435854,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e92a0766dde9de2489e716e70857e6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _vesselRoundController: {fileID: 0}
+  _victoryText: {fileID: 0}
+  _lossText: {fileID: 0}
+  _advertisementsButton: {fileID: 0}
+  _restartButton: {fileID: 0}
+  _continueButton: {fileID: 0}
   _stars:
   - {fileID: 406058043}
   - {fileID: 907047716}
@@ -805257,7 +805261,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e92a0766dde9de2489e716e70857e6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _vesselRoundController: {fileID: 0}
+  _victoryText: {fileID: 0}
+  _lossText: {fileID: 0}
+  _advertisementsButton: {fileID: 0}
+  _restartButton: {fileID: 0}
+  _continueButton: {fileID: 0}
   _stars:
   - {fileID: 1145996130}
   - {fileID: 727371370}

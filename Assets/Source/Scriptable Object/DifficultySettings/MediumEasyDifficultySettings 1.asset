@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Level: 2
   ColumnsCount: 6
-  MaxCellsPerColumn: 7
+  MaxCellsPerColumn: 8
   VesselsCount: 4
   ColorsCount: 4
   CountMixeColor: 1

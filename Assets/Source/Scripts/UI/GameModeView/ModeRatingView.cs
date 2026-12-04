@@ -11,7 +11,7 @@ namespace Assets.Source.Scripts.UI.GameModeView
     {
         [SerializeField] private TMP_Text _victoryText;
         [SerializeField] private TMP_Text _lossText;
-        [SerializeField] private Button _AdvertisementsButton;
+        [SerializeField] private Button _advertisementsButton;
         [SerializeField] private Button _restartButton;
         [SerializeField] private Button _continueButton;
         [SerializeField] private Image[] _stars;
@@ -33,9 +33,13 @@ namespace Assets.Source.Scripts.UI.GameModeView
             gameObject.SetActive(true);
 
             bool isLoss = rating == RoundRating.Bad;
+            bool isVictory = isLoss == false;
 
-            _victoryText.gameObject.SetActive(isLoss == false);
             _lossText.gameObject.SetActive(isLoss);
+            _restartButton.gameObject.SetActive(isLoss);
+            _victoryText.gameObject.SetActive(isVictory);
+            _continueButton.gameObject.SetActive(isVictory);
+            _advertisementsButton.gameObject.SetActive(isVictory);
             RoundRatingStars.Apply(_stars, rating);
         }
 

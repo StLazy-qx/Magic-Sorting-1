@@ -1,4 +1,5 @@
 ﻿using Assets.Source.Scripts.Extensions;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,40 +7,71 @@ namespace Assets.Source.Scripts.UI.Color_Mix_View
 {
     public class ColorMixView : MonoBehaviour
     {
-        [SerializeField] private Image _colorImage;
-
-        private bool _hasColor;
-        private Color _color;
+        [SerializeField] private Image[] _colorImages;
 
         private void Awake()
         {
-            Guard.NotNull(_colorImage, nameof(_colorImage));
+            Guard.NotNull(_colorImages, nameof(_colorImages));
+
+            foreach (Image image in _colorImages)
+                Guard.NotNull(image, nameof(_colorImages));
         }
 
-        public void Apply(Color color, int count)
+        public void Apply(IReadOnlyList<Color> colors)
         {
-            ClearState();
-            Guard.Positive(count, nameof(count));
+            Guard.NotNull(colors, nameof(colors));
 
-            _color = color;
-            _hasColor = true;
+            for (int i = 0; i < _colorImages.Length; i++)
+            {
+                bool hasColor = i < colors.Count;
 
-            TryApply();
+                _colorImages[i].gameObject.SetActive(hasColor);
+
+                if (hasColor)
+                    _colorImages[i].color = colors[i];
+            }
         }
 
-        private void ClearState()
+        public void Clear()
         {
-            _hasColor = false;
+            foreach (Image image in _colorImages)
+                image.gameObject.SetActive(false);
         }
 
-        private void TryApply()
-        {
-            if (_hasColor == false)
-                return;
+        //[SerializeField] private Image _colorImage;
 
-            Guard.NotNull(_colorImage, nameof(_colorImage));
+        //private bool _hasColor;
+        //private Color _color;
 
-            _colorImage.color = _color;
-        }
+        //private void Awake()
+        //{
+        //    Guard.NotNull(_colorImage, nameof(_colorImage));
+        //}
+
+        //public void Apply(Color color, int count)
+        //{
+        //    ClearState();
+        //    Guard.Positive(count, nameof(count));
+
+        //    _color = color;
+        //    _hasColor = true;
+
+        //    TryApply();
+        //}
+
+        //private void ClearState()
+        //{
+        //    _hasColor = false;
+        //}
+
+        //private void TryApply()
+        //{
+        //    if (_hasColor == false)
+        //        return;
+
+        //    Guard.NotNull(_colorImage, nameof(_colorImage));
+
+        //    _colorImage.color = _color;
+        //}
     }
 }

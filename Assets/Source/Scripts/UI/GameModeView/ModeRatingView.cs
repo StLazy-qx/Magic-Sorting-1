@@ -9,7 +9,8 @@ namespace Assets.Source.Scripts.UI.GameModeView
 {
     public class ModeRatingView : MonoBehaviour
     {
-        [SerializeField] private TMP_Text _finalText;
+        [SerializeField] private TMP_Text _victoryText;
+        [SerializeField] private TMP_Text _lossText;
         [SerializeField] private Button _AdvertisementsButton;
         [SerializeField] private Button _restartButton;
         [SerializeField] private Button _continueButton;
@@ -30,6 +31,11 @@ namespace Assets.Source.Scripts.UI.GameModeView
             }
 
             gameObject.SetActive(true);
+
+            bool isLoss = rating == RoundRating.Bad;
+
+            _victoryText.gameObject.SetActive(isLoss == false);
+            _lossText.gameObject.SetActive(isLoss);
             RoundRatingStars.Apply(_stars, rating);
         }
 

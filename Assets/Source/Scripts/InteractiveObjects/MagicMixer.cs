@@ -22,17 +22,19 @@ namespace Assets.Source.Scripts.InteractiveObjects
 
         public event Action<MagicCell> CellMixed;
         public event Action<Color> ColorsMixed;
+        public event Action<Color> MixedColorDelivered;
         public event Action<MagicCell, MagicCell> MixFailed;
 
         public bool CanAcceptCell => _state?.CanAcceptCell ?? false;
         public bool HasMixedCell => _storage?.HasMixedCell ?? false;
 
         public bool IsInitialized { get; private set; }
-        
+
         private void OnDestroy()
         {
-			_deliveryHandler.Delivered -= OnMixedCellDelivered;
-		}
+            if (_deliveryHandler != null)
+                _deliveryHandler.Delivered -= OnMixedCellDelivered;
+        }
 
         public void Initialize(
             ColorRecipes colorRecipes,
@@ -74,7 +76,7 @@ namespace Assets.Source.Scripts.InteractiveObjects
             if (_storage.HasFirstCell == false)
             {
                 AcceptFirstCell(cell);
-                
+
                 return;
             }
 
@@ -101,12 +103,12 @@ namespace Assets.Source.Scripts.InteractiveObjects
             if (_state.TryMix(cell.Color, out Color resultColor) == false)
             {
                 MixFailed?.Invoke(firstCell, cell);
-                
+
                 return;
             }
 
             MagicCell mixedCell = _storage.CreateMixedCell(firstCell, resultColor);
-            
+
             _storage.DestroyFirstCell();
             _deliveryHandler.Attach(mixedCell);
             CellMixed?.Invoke(mixedCell);
@@ -118,9 +120,12 @@ namespace Assets.Source.Scripts.InteractiveObjects
             if (_storage.MixedCell != cell)
                 return;
 
+            Color deliveredColor = cell.Color;
+
             _deliveryHandler.Detach();
             _storage.ReleaseMixedCell();
             _state.Reset();
+            MixedColorDelivered?.Invoke(deliveredColor);
         }
 
         private void ValidateObjects()

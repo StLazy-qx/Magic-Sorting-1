@@ -9,7 +9,7 @@ namespace Assets.Source.Scripts.Game_Progress
     public class RoundRatingPresenter : MonoBehaviour
     {
         [SerializeField] private VesselRoundController _vesselRoundController;
-        [SerializeField] private ModeRatingView _ratingView;
+        [SerializeField] private RatingImagesView _ratingView;
 
         private void Awake()
         {

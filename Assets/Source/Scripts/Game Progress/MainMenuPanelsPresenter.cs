@@ -18,7 +18,7 @@ namespace Assets.Source.Scripts.Game_Progress
         [SerializeField] private ClickButton _buttonLeftNavigation;
         [SerializeField] private ClickButton _buttonRightNavigation;
         [SerializeField] private GameResumerButton _playButton;
-        [SerializeField] private ModeRatingView _ratingView;
+        [SerializeField] private RatingImagesView _ratingView;
 
         private SceneLoader _sceneLoader;
         private PlayerProgress _playerProgress;

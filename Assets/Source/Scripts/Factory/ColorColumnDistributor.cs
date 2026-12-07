@@ -1,35 +1,29 @@
-﻿using Assets.Source.Scripts.InteractiveObjects;
+﻿using System;
+using System.Collections.Generic;
+using Assets.Source.Scripts.Colorize;
+using Assets.Source.Scripts.InteractiveObjects;
 using Assets.Source.Scripts.Pool;
 using Assets.Source.Scripts.UI.Color_Mix_View;
 using Assets.Source.Scripts.UI.Tutorial;
-using Assets.Source.Scripts.Colorize;
 using UnityEngine;
-using System.Collections.Generic;
-using System.Linq;
-using Random = UnityEngine.Random;
-using System;
-
 
 namespace Assets.Source.Scripts.Factory
 {
     public class ColorColumnDistributor : MonoBehaviour
     {
-        private const float MixChance = 0.5f;
-
         [SerializeField] private MagicColumnPool _columnPool;
         [SerializeField] private EntryListColorPool _colorPool;
         [SerializeField] private MageDescribingColorsPanels _mageDescribingColors;
 
-        private readonly List<Color> _targetColors = new();
+        private readonly RandomColumnSelector _columnSelector = new();
 
-        private int _countMixColors;
-        private ColorRecipes _colorRecipes;
-        private ColorConverter _colorConverter;
+        private ColorSplitter _splitter;
         private ColorMixView _colorMixView;
-        private HashSet<IColorStrategy> _roundColors;
 
-        public bool HasTarget => _targetColors.Count > 0;
-        public IReadOnlyList<Color> TargetColors => _targetColors;
+        public bool HasTarget => _splitter != null && _splitter.HasTarget;
+
+        public IReadOnlyList<Color> TargetColors
+            => _splitter?.TargetColors ?? Array.Empty<Color>();
 
         public void Initialize(
             ColorRecipes colorRecipes,
@@ -37,20 +31,11 @@ namespace Assets.Source.Scripts.Factory
             IEnumerable<IColorStrategy> roundColors,
             int countMixColors)
         {
-            if (colorRecipes == null)
-                throw new ArgumentNullException(nameof(colorRecipes));
-            if (colorConverter == null)
-                throw new ArgumentNullException(nameof(colorConverter));
-            if (roundColors == null)
-                throw new ArgumentNullException(nameof(roundColors));
-            if (countMixColors < 0)
-                throw new ArgumentOutOfRangeException(nameof(countMixColors));
-
-            _countMixColors = countMixColors;
-            _colorConverter = colorConverter;
-            _roundColors = new HashSet<IColorStrategy>(roundColors);
-            _colorRecipes = colorRecipes;
-            _targetColors.Clear();
+            _splitter = new ColorSplitter(
+                colorRecipes,
+                colorConverter,
+                roundColors,
+                countMixColors);
         }
 
         public void SetColorMixView(ColorMixView colorMixView)
@@ -65,23 +50,25 @@ namespace Assets.Source.Scripts.Factory
         {
             Validate();
 
-            while (TryGetRandomColumnWithSpace(out MagicColumn column))
-            {
-                ColorEntry colorEntry = _colorPool.Get();
+            IReadOnlyList<MagicColumn> columns = _columnPool.GetActiveObjects();
 
-                if (colorEntry == null)
+            while (_columnSelector.TryPick(columns, out MagicColumn column))
+            {
+                ColorEntry entry = _colorPool.Get();
+
+                if (entry == null)
                     break;
 
-                Color color = colorEntry.ConsumeColor();
+                Color color = entry.ConsumeColor();
 
-                if (TryMixColor(
+                if (_splitter.TrySplit(
                     color,
-                    out Color firstColor,
-                    out Color secondColor))
+                    column.FreeSlots,
+                    CountFreeSlots(columns),
+                    out Color first,
+                    out Color second))
                 {
-                    column.AddCell(firstColor, secondColor);
-
-                    _countMixColors--;
+                    column.AddCell(first, second);
                 }
                 else
                 {
@@ -90,63 +77,19 @@ namespace Assets.Source.Scripts.Factory
             }
 
             if (_colorMixView != null)
-                _colorMixView.Apply(_targetColors);
+                _colorMixView.Apply(_splitter.TargetColors);
 
             _mageDescribingColors.Play();
         }
 
-        private bool ShouldMixColor()
-            => _countMixColors > 0 && Random.value < MixChance;
-
-        private bool TryMixColor(
-            Color color,
-            out Color firstColor,
-            out Color secondColor)
+        private static int CountFreeSlots(IReadOnlyList<MagicColumn> columns)
         {
-            firstColor = default;
-            secondColor = default;
+            int total = 0;
 
-            if (ShouldMixColor() == false)
-                return false;
+            for (int i = 0; i < columns.Count; i++)
+                total += columns[i].FreeSlots;
 
-            IColorStrategy strategyColor = _colorConverter.TransformColorToStrategy(color);
-
-            if (strategyColor == null)
-                return false;
-
-            if (_colorRecipes.TryGetPair(strategyColor, out var pair) == false)
-                return false;
-
-            if (_roundColors.Contains(pair.First) == false
-                || _roundColors.Contains(pair.Second) == false)
-                return false;
-
-            firstColor = _colorConverter.TransformStrategyToColor(pair.First);
-            secondColor = _colorConverter.TransformStrategyToColor(pair.Second);
-
-            _targetColors.Add(_colorConverter.TransformStrategyToColor(strategyColor));
-
-            return true;
-        }
-
-        private bool TryGetRandomColumnWithSpace(out MagicColumn column)
-        {
-            column = null;
-            IReadOnlyList<MagicColumn> activeColumns = _columnPool.GetActiveObjects();
-
-            if (activeColumns == null || activeColumns.Count == 0)
-                return false;
-
-            List<MagicColumn> available = activeColumns
-                .Where(c => c.CanAddCell())
-                .ToList();
-
-            if (available.Count == 0)
-                return false;
-
-            column = available[Random.Range(0, available.Count)];
-
-            return true;
+            return total;
         }
 
         private void Validate()
@@ -156,155 +99,12 @@ namespace Assets.Source.Scripts.Factory
 
             if (_colorPool == null)
                 throw new ArgumentNullException(nameof(_colorPool));
+
+            if (_splitter == null)
+            {
+                throw new InvalidOperationException(
+                    $"{nameof(Initialize)} must be called before {nameof(Distribute)}");
+            }
         }
-
-        //private const float MixChance = 0.5f;
-
-        //[SerializeField] private MagicColumnPool _columnPool;
-        //[SerializeField] private EntryListColorPool _colorPool;
-        //[SerializeField] private MageDescribingColorsPanels _mageDescribingColors;
-
-        //private int _countMixColors;
-        //private bool _isTargetAssigned;
-        //private ColorRecipes _colorRecipes;
-        //private ColorConverter _colorConverter;
-        //private ColorMixView _colorMixView;
-        //private HashSet<IColorStrategy> _roundColors;
-
-        //public bool HasTarget => _isTargetAssigned;
-        //public Color TargetColor { get; private set; }
-
-        //public void Initialize(
-        //    ColorRecipes colorRecipes,
-        //    ColorConverter colorConverter,
-        //    IEnumerable<IColorStrategy> roundColors,
-        //    int countMixColors)
-        //{
-        //    if (colorRecipes == null)
-        //        throw new ArgumentNullException(nameof(colorRecipes));
-        //    if (colorConverter == null)
-        //        throw new ArgumentNullException(nameof(colorConverter));
-        //    if (roundColors == null)
-        //        throw new ArgumentNullException(nameof(roundColors));
-        //    if (countMixColors < 0)
-        //        throw new ArgumentOutOfRangeException(nameof(countMixColors));
-
-        //    _countMixColors  = countMixColors;
-        //    _colorConverter  = colorConverter;
-        //    _roundColors     = new HashSet<IColorStrategy>(roundColors);
-        //    _colorRecipes    = colorRecipes;
-        //    TargetColor      = default;
-        //    _isTargetAssigned = false;
-        //}
-
-        //public void SetColorMixView(ColorMixView colorMixView)
-        //{
-        //    if (colorMixView == null)
-        //        throw new ArgumentNullException(nameof(colorMixView));
-
-        //    _colorMixView = colorMixView;
-        //}
-
-        //public void Distribute()
-        //{
-        //    Validate();
-
-        //    while (TryGetRandomColumnWithSpace(out MagicColumn column))
-        //    {
-        //        ColorEntry colorEntry = _colorPool.Get();
-
-        //        if (colorEntry == null) 
-        //            break;
-
-        //        Color color = colorEntry.ConsumeColor();
-
-        //        if (TryMixColor(
-        //            color, 
-        //            out Color firstColor, 
-        //            out Color secondColor))
-        //        {
-        //            column.AddCell(firstColor, secondColor);
-
-        //            _countMixColors--;
-        //        }
-        //        else
-        //        {
-        //            column.AddCell(color);
-        //        }
-        //    }
-
-        //    _mageDescribingColors.Play();
-        //}
-
-        //private bool ShouldMixColor()
-        //    => _countMixColors > 0 && Random.value < MixChance;
-
-        //private bool TryMixColor(
-        //    Color color,
-        //    out Color firstColor,
-        //    out Color secondColor)
-        //{
-        //    firstColor  = default;
-        //    secondColor = default;
-
-        //    if (ShouldMixColor() == false)
-        //        return false;
-
-        //    IColorStrategy strategyColor = _colorConverter.TransformColorToStrategy(color);
-
-        //    if (strategyColor == null)
-        //        return false;
-
-        //    if (_colorRecipes.TryGetPair(strategyColor, out var pair) == false)
-        //        return false;
-
-        //    if (_roundColors.Contains(pair.First) == false
-        //        || _roundColors.Contains(pair.Second) == false)
-        //        return false;
-
-        //    firstColor  = _colorConverter.TransformStrategyToColor(pair.First);
-        //    secondColor = _colorConverter.TransformStrategyToColor(pair.Second);
-
-        //    if (_isTargetAssigned == false)
-        //    {
-        //        TargetColor = _colorConverter.TransformStrategyToColor(strategyColor);
-
-        //        if (_colorMixView != null)
-        //            _colorMixView.Apply(TargetColor, _countMixColors);
-
-        //        _isTargetAssigned = true;
-        //    }
-
-        //    return true;
-        //}
-
-        //private bool TryGetRandomColumnWithSpace(out MagicColumn column)
-        //{
-        //    column = null;
-        //    IReadOnlyList<MagicColumn> activeColumns = _columnPool.GetActiveObjects();
-
-        //    if (activeColumns == null || activeColumns.Count == 0)
-        //        return false;
-
-        //    List<MagicColumn> available = activeColumns
-        //        .Where(c => c.CanAddCell())
-        //        .ToList();
-
-        //    if (available.Count == 0)
-        //        return false;
-
-        //    column = available[Random.Range(0, available.Count)];
-
-        //    return true;
-        //}
-
-        //private void Validate()
-        //{
-        //    if (_columnPool == null)
-        //        throw new ArgumentNullException(nameof(_columnPool));
-
-        //    if (_colorPool == null)
-        //        throw new ArgumentNullException(nameof(_colorPool));
-        //}
     }
 }

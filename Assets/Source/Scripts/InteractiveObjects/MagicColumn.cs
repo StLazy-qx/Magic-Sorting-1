@@ -10,6 +10,8 @@ namespace Assets.Source.Scripts.InteractiveObjects
 {
     public class MagicColumn : MonoBehaviour
     {
+        private const int CellsInPair = 2;
+
         [SerializeField] private StackMagicCells _stackHandler;
         [SerializeField] private ClickModeSwitcher _clickImpactHandler;
 
@@ -20,6 +22,8 @@ namespace Assets.Source.Scripts.InteractiveObjects
         private EntryListColorPool _listColorPool;
         private MagicCellRouter _cellRouter;
         private MagicCellsFactory _factory;
+
+        public int FreeSlots => _stackHandler.FreeSlots;
 
         private void Awake()
         {
@@ -43,7 +47,6 @@ namespace Assets.Source.Scripts.InteractiveObjects
             _cellRouter = distributerMagicCell ??
                 throw new ArgumentNullException(nameof(distributerMagicCell));
 
-            _cellRouter = distributerMagicCell;
             _colorSource = colorSource;
             _listColorPool = listColorPool;
             _maxCountCells = countCells;
@@ -58,6 +61,12 @@ namespace Assets.Source.Scripts.InteractiveObjects
 
         public void AddCell(Color firstColor, Color secondColor)
         {
+            if (FreeSlots < CellsInPair)
+            {
+                throw new InvalidOperationException(
+                    $"Not enough free slots for a pair: {FreeSlots} of {CellsInPair}");
+            }
+
             _stackHandler.CreateCell(firstColor);
             _stackHandler.CreateCell(secondColor);
         }

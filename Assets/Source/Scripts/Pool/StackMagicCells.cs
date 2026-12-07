@@ -26,6 +26,8 @@ namespace Assets.Source.Scripts.Pool
         private float _prefabHeight;
         private Stack<MagicCell> _cellsStack = new();
 
+        public int FreeSlots => _maxVolumeCells - _cellsStack.Count;
+
         private void Awake()
         {
             Guard.NotNull(_gameHandler, nameof(_gameHandler));
@@ -81,7 +83,7 @@ namespace Assets.Source.Scripts.Pool
 
         public bool CanAddCell()
         {
-            return _cellsStack.Count < _maxVolumeCells;
+            return FreeSlots > 0;
         }
 
         public MagicCell TryGetCellByColor(Color color)

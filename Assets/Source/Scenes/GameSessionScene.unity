@@ -298114,6 +298114,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _colorImages: []
+  _mixer: {fileID: 0}
+  _collectedAlpha: 0.3
 --- !u!114 &734882651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -380400,15 +380402,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e92a0766dde9de2489e716e70857e6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _victoryText: {fileID: 0}
-  _lossText: {fileID: 0}
-  _AdvertisementsButton: {fileID: 0}
-  _restartButton: {fileID: 0}
-  _continueButton: {fileID: 0}
-  _stars:
-  - {fileID: 1924422866}
-  - {fileID: 244017678}
-  - {fileID: 979055017}
 --- !u!1 &917446434
 GameObject:
   m_ObjectHideFlags: 0
@@ -607695,15 +607688,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e92a0766dde9de2489e716e70857e6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _victoryText: {fileID: 0}
-  _lossText: {fileID: 0}
-  _AdvertisementsButton: {fileID: 0}
-  _restartButton: {fileID: 0}
-  _continueButton: {fileID: 0}
-  _stars:
-  - {fileID: 1435118768}
-  - {fileID: 786737880}
-  - {fileID: 1217795472}
 --- !u!1 &1413988372
 GameObject:
   m_ObjectHideFlags: 0
@@ -654948,15 +654932,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e92a0766dde9de2489e716e70857e6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _victoryText: {fileID: 0}
-  _lossText: {fileID: 0}
-  _AdvertisementsButton: {fileID: 0}
-  _restartButton: {fileID: 0}
-  _continueButton: {fileID: 0}
-  _stars:
-  - {fileID: 605021728}
-  - {fileID: 1346904615}
-  - {fileID: 1316418844}
 --- !u!1001 &1535139146
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -816232,7 +816207,10 @@ GameObject:
   - component: {fileID: 1917943190}
   - component: {fileID: 1917943189}
   - component: {fileID: 1917943191}
+  - component: {fileID: 1917943193}
   - component: {fileID: 1917943192}
+  - component: {fileID: 1917943194}
+  - component: {fileID: 1917943195}
   m_Layer: 5
   m_Name: FinalPanel
   m_TagString: Untagged
@@ -816332,18 +816310,58 @@ MonoBehaviour:
   m_GameObject: {fileID: 1917943186}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e92a0766dde9de2489e716e70857e6e4, type: 3}
+  m_Script: {fileID: 11500000, guid: b29b40fc954f7914dbe0937039185876, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _victoryText: {fileID: 1827631804}
-  _lossText: {fileID: 1375375201}
-  _AdvertisementsButton: {fileID: 845544575}
+  _advertisementsButton: {fileID: 845544575}
   _restartButton: {fileID: 2010728651}
   _continueButton: {fileID: 1996350325}
+--- !u!114 &1917943193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917943186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a717e108752495458897bad362b09b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   _stars:
   - {fileID: 1019663873}
   - {fileID: 1807815134}
   - {fileID: 1725073008}
+--- !u!114 &1917943194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917943186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df9f5dcc1e796884a9902dc47a30b6cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _victoryText: {fileID: 1827631804}
+  _lossText: {fileID: 1375375201}
+--- !u!114 &1917943195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917943186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e228299bd783245aa768d53eb037dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _parts:
+  - {fileID: 1917943192}
+  - {fileID: 1917943194}
+  - {fileID: 1917943193}
 --- !u!1 &1923817444
 GameObject:
   m_ObjectHideFlags: 0
@@ -877498,6 +877516,8 @@ MonoBehaviour:
   - {fileID: 2007865588}
   - {fileID: 1352373770}
   - {fileID: 558634379}
+  _mixer: {fileID: 1853108563}
+  _collectedAlpha: 0.3
 --- !u!114 &2052286823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -877525,7 +877545,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _vesselRoundController: {fileID: 1773993231}
-  _ratingView: {fileID: 1917943192}
+  _resultView: {fileID: 1917943195}
 --- !u!1 &2054906649
 GameObject:
   m_ObjectHideFlags: 0

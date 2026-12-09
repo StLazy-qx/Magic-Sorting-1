@@ -1,5 +1,4 @@
 ﻿using Assets.Source.Scripts.Audio;
-using Assets.Source.Scripts.Colorize;
 using Assets.Source.Scripts.Game_Modes;
 using Assets.Source.Scripts.GameDifficulty;
 using Assets.Source.Scripts.Player;
@@ -21,7 +20,6 @@ namespace Assets.Source.Scripts.Installers
             Container.Bind<Wallet>().AsSingle();
             Container.Bind<AudioSettingsData>().AsSingle();
             Container.Bind<SceneLoader>().AsSingle();
-            Container.BindInterfacesAndSelfTo<TargetColorTracker>().AsSingle();
         }
     }
 }

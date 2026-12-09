@@ -73,7 +73,7 @@ namespace Assets.Source.Scripts.GameBehaviour
                 colorRandomizer.RemainingColors);
             _vesselFactory.ForceSpawn();
 
-            await UniTask.WaitUntil(() => 
+            await UniTask.WaitUntil(() =>
             _vesselFactory.IsReady, cancellationToken: token);
 
             if (_vesselFactory.Objects == null || _vesselFactory.Objects.Count == 0)

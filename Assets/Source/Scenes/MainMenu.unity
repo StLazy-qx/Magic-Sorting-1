@@ -435849,16 +435849,11 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 848592566}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e92a0766dde9de2489e716e70857e6e4, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a717e108752495458897bad362b09b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _victoryText: {fileID: 0}
-  _lossText: {fileID: 0}
-  _advertisementsButton: {fileID: 0}
-  _restartButton: {fileID: 0}
-  _continueButton: {fileID: 0}
   _stars:
   - {fileID: 406058043}
   - {fileID: 907047716}
@@ -640103,7 +640098,7 @@ MonoBehaviour:
   _buttonLeftNavigation: {fileID: 2022858863}
   _buttonRightNavigation: {fileID: 641066585}
   _playButton: {fileID: 1429900220}
-  _ratingView: {fileID: 848592570}
+  _ratingView: {fileID: 0}
 --- !u!114 &1250419260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -926275,7 +926270,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 99.099976, y: -16.8}
+  m_AnchoredPosition: {x: 99.1001, y: -16.8}
   m_SizeDelta: {x: 109, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1817078076

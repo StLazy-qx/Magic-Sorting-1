@@ -9,12 +9,12 @@ namespace Assets.Source.Scripts.Game_Progress
     public class RoundRatingPresenter : MonoBehaviour
     {
         [SerializeField] private VesselRoundController _vesselRoundController;
-        [SerializeField] private RatingImagesView _ratingView;
+        [SerializeField] private RoundResultView _resultView;
 
         private void Awake()
         {
             Guard.NotNull(_vesselRoundController, nameof(_vesselRoundController));
-            Guard.NotNull(_ratingView, nameof(_ratingView));
+            Guard.NotNull(_resultView, nameof(_resultView));
         }
 
         private void OnEnable()
@@ -24,6 +24,6 @@ namespace Assets.Source.Scripts.Game_Progress
             => _vesselRoundController.ResultSummarizing -= OnResultSummarizing;
 
         private void OnResultSummarizing(RoundRating rating)
-            => _ratingView.Show(rating);
+            => _resultView.Show(rating);
     }
 }

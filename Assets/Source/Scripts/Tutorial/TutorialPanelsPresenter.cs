@@ -4,6 +4,7 @@ using Assets.Source.Scripts.MagicCells;
 using Assets.Source.Scripts.UI.Buttons;
 using Assets.Source.Scripts.UI.GamePanel;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Assets.Source.Scripts.Tutorial
 {
@@ -24,6 +25,7 @@ namespace Assets.Source.Scripts.Tutorial
         [SerializeField] private TutorialStateFlow _tutorialStateFlow;
         [SerializeField] private MagicCellRouter _magicCellRouter;
         [SerializeField] private ReverseButton _reverseButton;
+        [SerializeField] private Button _colorMixPanelCloseButton;
         [SerializeField] private Panel[] _panels;
 
         private int _cellActionCount;
@@ -33,8 +35,10 @@ namespace Assets.Source.Scripts.Tutorial
         private void Awake()
         {
             Guard.NotNull(_gameHandler, nameof(_gameHandler));
+            Guard.NotNull(_tutorialStateFlow, nameof(_tutorialStateFlow));
             Guard.NotNull(_magicCellRouter, nameof(_magicCellRouter));
             Guard.NotNull(_reverseButton, nameof(_reverseButton));
+            Guard.NotNull(_colorMixPanelCloseButton, nameof(_colorMixPanelCloseButton));
             Guard.NotNullOrEmpty(_panels, nameof(_panels));
 
             _cellActionCount = 0;
@@ -59,6 +63,8 @@ namespace Assets.Source.Scripts.Tutorial
             _magicCellRouter.CellDeparturing -= OnAddCellAction;
             _magicCellRouter.WaitingPointUsing -= OnWaitingPointPlaceUsed;
             _gameHandler.TutorialRoundStarted -= OnTutorialRoundStarted;
+            _colorMixPanelCloseButton.onClick.RemoveListener(OnColorMixPanelClosed);
+            _asyncTimer.StopTimer();
         }
 
         public void ShowBeginPanel()
@@ -115,7 +121,6 @@ namespace Assets.Source.Scripts.Tutorial
             _IsShowColorMixMechanics = true;
 
             ShowColorMixtMechanicsPanel();
-            _tutorialStateFlow.StartTutorial();
         }
 
         private void ShowColorMixtMechanicsPanel()
@@ -127,7 +132,17 @@ namespace Assets.Source.Scripts.Tutorial
                 {
                     _gameHandler.PauseGame();
                     _panels[ColorMixMechanicsPanelIndex].Open();
+
+                    // Поток стартует по закрытию именно этой панели
+                    _colorMixPanelCloseButton.onClick.RemoveListener(OnColorMixPanelClosed);
+                    _colorMixPanelCloseButton.onClick.AddListener(OnColorMixPanelClosed);
                 });
+        }
+
+        private void OnColorMixPanelClosed()
+        {
+            _colorMixPanelCloseButton.onClick.RemoveListener(OnColorMixPanelClosed);
+            _tutorialStateFlow.StartTutorial();
         }
 
         private void ShowWaitPointMechanicsPanel()

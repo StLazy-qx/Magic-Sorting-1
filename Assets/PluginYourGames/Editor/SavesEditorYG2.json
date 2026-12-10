@@ -13,7 +13,7 @@
     false,
     false
   ],
-  "idSave": 402,
+  "idSave": 417,
   "MainPoints": 4920,
   "ActualRoundNumber": 1,
   "SavedGameMode": 0,
@@ -35,17 +35,17 @@
     {
       "GameMode": 1,
       "RoundIndex": 2,
-      "Rating": 2
-    },
-    {
-      "GameMode": 1,
-      "RoundIndex": 3,
       "Rating": 3
     },
     {
       "GameMode": 1,
-      "RoundIndex": 4,
+      "RoundIndex": 3,
       "Rating": 1
+    },
+    {
+      "GameMode": 1,
+      "RoundIndex": 4,
+      "Rating": 3
     },
     {
       "GameMode": 1,
@@ -60,12 +60,12 @@
     {
       "GameMode": 2,
       "RoundIndex": 1,
-      "Rating": 2
+      "Rating": 1
     },
     {
       "GameMode": 2,
       "RoundIndex": 2,
-      "Rating": 2
+      "Rating": 3
     },
     {
       "GameMode": 1,
@@ -93,13 +93,13 @@
   "RoundRatings": {
     "Ratings": {
       "(Easy, 1)": 2,
-      "(Easy, 2)": 2,
-      "(Easy, 3)": 3,
-      "(Easy, 4)": 1,
+      "(Easy, 2)": 3,
+      "(Easy, 3)": 1,
+      "(Easy, 4)": 3,
       "(Easy, 5)": 1,
       "(Easy, 6)": 1,
-      "(Medium, 1)": 2,
-      "(Medium, 2)": 2,
+      "(Medium, 1)": 1,
+      "(Medium, 2)": 3,
       "(Easy, 0)": 2
     }
   },

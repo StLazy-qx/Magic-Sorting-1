@@ -17,7 +17,7 @@ namespace Assets.Source.Scripts.Tutorial
     {
         private const float ColorEpsilon = 0.01f;
 
-        [SerializeField] private GameSessionHandler _gameHandler;
+        [SerializeField] private BaseGameHandler _gameHandler;
         [SerializeField] private AnimationParticle _animationParticle;
         [SerializeField] private MagicCellRouter _cellRouter;
         [SerializeField] private MagicColumnPool _magicColumnPool;

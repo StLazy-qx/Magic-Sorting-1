@@ -12,9 +12,7 @@
 
             public override void Enter()
             {
-                // Туториал по смешиванию завершен. 
-                // Здесь можно вызвать показ следующей панели или разблокировать управление.
-                // Например: _presenter.ShowWaitPointMechanicsPanel();
+                Context.CompleteTutorial();
             }
 
             public override void Exit() { }

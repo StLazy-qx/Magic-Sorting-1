@@ -31,7 +31,7 @@ namespace Assets.Source.Scripts.Composition_Root
                 (_roundProgressDisplay, nameof(_roundProgressDisplay)));
         }
 
-        protected override void InitializeSceneDependenciesSync()
+        protected override void InitializeSceneDependencies()
         {
 #if UNITY_EDITOR
             // Полное имя: в билде namespace DebugTools не существует, обычный using сломал бы сборку

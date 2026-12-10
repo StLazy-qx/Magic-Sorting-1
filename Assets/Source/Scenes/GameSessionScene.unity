@@ -441134,10 +441134,12 @@ MonoBehaviour:
   _levelCounter: {fileID: 1139587301}
   _roundTracker: {fileID: 405261334}
   _gameHandler: {fileID: 392530558}
-  _storeItemFactory: {fileID: 203805686}
   _magicMixer: {fileID: 1853108563}
   _magicCellRouter: {fileID: 654057276}
   _clickModeSwitcher: {fileID: 923747164}
+  _columnDistributor: {fileID: 1892001528}
+  _colorMixView: {fileID: 2052286822}
+  _storeItemFactory: {fileID: 203805686}
 --- !u!1 &1012397090
 GameObject:
   m_ObjectHideFlags: 0

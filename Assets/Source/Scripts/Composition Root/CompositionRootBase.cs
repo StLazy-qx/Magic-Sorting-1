@@ -28,7 +28,7 @@ namespace Assets.Source.Scripts.Composition_Root
             ValidateDependencies();
             CollectInitializableObjects();
             InitializePlatform();
-            InitializeSceneDependenciesSync();
+            InitializeSceneDependencies();
             StartCoroutine(RunPipeline());
         }
 
@@ -53,7 +53,7 @@ namespace Assets.Source.Scripts.Composition_Root
 
         protected abstract void ValidateDependencies();
 
-        protected virtual void InitializeSceneDependenciesSync() { }
+        protected virtual void InitializeSceneDependencies() { }
 
         protected virtual IEnumerator InitializeSceneDependenciesAsync() { yield break; }
 

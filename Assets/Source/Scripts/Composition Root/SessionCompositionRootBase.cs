@@ -1,8 +1,13 @@
-﻿using Assets.Source.Scripts.Colorize;
+﻿using Assets.Source.Scripts.ActionsHandlers;
+using Assets.Source.Scripts.Colorize;
 using Assets.Source.Scripts.EntryPoint;
 using Assets.Source.Scripts.Extensions;
+using Assets.Source.Scripts.Factory;
 using Assets.Source.Scripts.GameBehaviour;
+using Assets.Source.Scripts.InteractiveObjects;
+using Assets.Source.Scripts.MagicCells;
 using Assets.Source.Scripts.Player;
+using Assets.Source.Scripts.UI.Color_Mix_View;
 using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,7 +24,15 @@ namespace Assets.Source.Scripts.Composition_Root
         [SerializeField] private RoundSequenceTracker _roundTracker;
         [SerializeField] private BaseGameHandler _gameHandler;
 
+        [Header("Color mixing")]
+        [SerializeField] private MagicMixer _magicMixer;
+        [SerializeField] private MagicCellRouter _magicCellRouter;
+        [SerializeField] private ClickModeSwitcher _clickModeSwitcher;
+        [SerializeField] private ColorColumnDistributor _columnDistributor;
+        [SerializeField] private ColorMixView _colorMixView;
+
         private PlayerProgress _playerProgress;
+        private bool _isMixingSubscribed;
 
         public ColorContext ColorContext { get; private set; }
         public ColorRecipes ColorRecipes => ColorContext?.Recipes;
@@ -28,6 +41,7 @@ namespace Assets.Source.Scripts.Composition_Root
         protected override BasePlatformAdapter PlatformAdapter => _platformSetter;
         protected PlayerProgress Progress => _playerProgress;
         protected BaseGameHandler GameHandler => _gameHandler;
+        protected MagicMixer MagicMixer => _magicMixer;
 
         [Inject]
         private void ConstructSession(PlayerProgress playerProgress)
@@ -41,6 +55,16 @@ namespace Assets.Source.Scripts.Composition_Root
         protected virtual void InitializeSessionSync() { }
         protected virtual void SpawnAdditionalFactories() { }
 
+        private void OnEnable()
+        {
+            SubscribeMixing();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeMixing();
+        }
+
         protected sealed override void ValidateDependencies()
         {
             Validator.AllNotNull(
@@ -48,12 +72,17 @@ namespace Assets.Source.Scripts.Composition_Root
                 (_colorRandomizer, nameof(_colorRandomizer)),
                 (_levelCounter, nameof(_levelCounter)),
                 (_roundTracker, nameof(_roundTracker)),
-                (_gameHandler, nameof(_gameHandler)));
+                (_gameHandler, nameof(_gameHandler)),
+                (_magicMixer, nameof(_magicMixer)),
+                (_magicCellRouter, nameof(_magicCellRouter)),
+                (_clickModeSwitcher, nameof(_clickModeSwitcher)),
+                (_columnDistributor, nameof(_columnDistributor)),
+                (_colorMixView, nameof(_colorMixView)));
 
             ValidateSessionDependencies();
         }
 
-        protected sealed override void InitializeSceneDependenciesSync()
+        protected sealed override void InitializeSceneDependencies()
         {
             ColorContext = new ColorContext(new ColorCatalog());
 
@@ -64,6 +93,10 @@ namespace Assets.Source.Scripts.Composition_Root
             _gameHandler.SetColorContext(
                 ColorContext.Recipes,
                 ColorContext.Converter);
+            _magicMixer.Initialize(
+                ColorContext.Recipes,
+                ColorContext.Converter);
+            _columnDistributor.SetColorMixView(_colorMixView);
             InitializeSessionSync();
         }
 
@@ -82,8 +115,8 @@ namespace Assets.Source.Scripts.Composition_Root
         {
             SpawnAdditionalFactories();
 
-            // Первый раунд собирается тем же кодом, что и все следующие
-            yield return UniTask.ToCoroutine(() => _gameHandler.LaunchFirstRoundAsync());
+            yield return UniTask.ToCoroutine(() 
+                => _gameHandler.LaunchFirstRoundAsync());
 
             ValidateRoundColorsOwnership(_colorRandomizer.RoundColors);
         }
@@ -97,6 +130,37 @@ namespace Assets.Source.Scripts.Composition_Root
         {
             if (obj is Inventory inventory)
                 inventory.SetScin();
+        }
+
+        private void SubscribeMixing()
+        {
+            if (_isMixingSubscribed)
+                return;
+
+            if (_magicCellRouter == null ||
+                _magicMixer == null ||
+                _clickModeSwitcher == null)
+            {
+                return;
+            }
+
+            _magicCellRouter.CellSentToMixer += _clickModeSwitcher.OnMixerCellSent;
+            _magicMixer.MixFailed += _clickModeSwitcher.OnMixFailed;
+            _isMixingSubscribed = true;
+        }
+
+        private void UnsubscribeMixing()
+        {
+            if (_isMixingSubscribed == false)
+                return;
+
+            if (_magicCellRouter != null && _clickModeSwitcher != null)
+                _magicCellRouter.CellSentToMixer -= _clickModeSwitcher.OnMixerCellSent;
+
+            if (_magicMixer != null && _clickModeSwitcher != null)
+                _magicMixer.MixFailed -= _clickModeSwitcher.OnMixFailed;
+
+            _isMixingSubscribed = false;
         }
 
         private void ValidateRoundColorsOwnership(IEnumerable<IColorStrategy> roundColors)

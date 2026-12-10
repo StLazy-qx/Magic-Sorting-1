@@ -21,7 +21,7 @@ namespace Assets.Source.Scripts.Tutorial
         private readonly AsyncTimer _asyncTimer = new AsyncTimer();
 
         [SerializeField] private TutorialGameHandler _gameHandler;
-        [SerializeField] private TutorialStateFlow tutorialStateFlow;
+        [SerializeField] private TutorialStateFlow _tutorialStateFlow;
         [SerializeField] private MagicCellRouter _magicCellRouter;
         [SerializeField] private ReverseButton _reverseButton;
         [SerializeField] private Panel[] _panels;
@@ -115,7 +115,7 @@ namespace Assets.Source.Scripts.Tutorial
             _IsShowColorMixMechanics = true;
 
             ShowColorMixtMechanicsPanel();
-            tutorialStateFlow.StartTutorial();
+            _tutorialStateFlow.StartTutorial();
         }
 
         private void ShowColorMixtMechanicsPanel()

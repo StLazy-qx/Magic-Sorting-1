@@ -1,6 +1,9 @@
 ﻿using Assets.Source.Scripts.Color_Mixing_Mechanics;
 using Assets.Source.Scripts.Extensions;
+using Assets.Source.Scripts.Factory;
+using Assets.Source.Scripts.InteractiveObjects;
 using Assets.Source.Scripts.Pool;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,8 +14,12 @@ namespace Assets.Source.Scripts.Tutorial
         [SerializeField] private Button _closePanelButton;
         [SerializeField] private TutorialPanelsPresenter _panelsPresenter;
         [SerializeField] private VesselMixer _vesselMixer;
-        //[SerializeField] private StackMagicCells _targetColumn;
-        //[SerializeField] private AnimationParticle _animationParticle;
+        [SerializeField] private StackMagicCells _targetColumn;
+        [SerializeField] private AnimationParticle _animationParticle;
+
+        [SerializeField] private MagicColumnPool _columnPool;
+        [SerializeField] private ColorColumnDistributor _colorColumnDistributor;
+        [SerializeField] private TutorialMatchHighlighter _tutorialMatchHighlighter;
 
         private TutorialState _currentState;
         private TutorialState _waitForCloseState;
@@ -23,6 +30,9 @@ namespace Assets.Source.Scripts.Tutorial
         private TutorialState _highlightMixer3State;
         private TutorialState _finishState;
 
+        private IReadOnlyList<MagicColumn> _columns;
+        private int _i = 0;
+
         private void Awake()
         {
             ValidateDependencies();
@@ -31,13 +41,15 @@ namespace Assets.Source.Scripts.Tutorial
 
         public void StartTutorial()
         {
+            _columns = _columnPool.GetActiveObjects();
+
             ChangeState(_waitForCloseState);
         }
 
-        [ContextMenu("ChangeState")]    
         public void ChangeState(TutorialState newState)
         {
-            Debug.Log("Изменения состояния");
+            _i++;
+            Debug.Log($"Изменения состояния {_i}");
 
             _currentState?.Exit();
 
@@ -48,21 +60,19 @@ namespace Assets.Source.Scripts.Tutorial
 
         private void InitializeStates()
         {
-            Debug.Log("Инициализация машины состояний");
-
             _finishState = new FinishState(this, _panelsPresenter);
-            //_highlightMixer3State = new HighlightMixerState(
-            //    this, _animationParticle, _vesselMixer, _finishState);
-            //_highlightColumn2State = new HighlightColumnState(
-            //    this, _animationParticle, _targetColumn, _highlightMixer3State);
-            //_highlightMixer2State = new HighlightMixerState(
-            //    this, _animationParticle, _vesselMixer, _highlightColumn2State);
-            //_highlightColumn1State = new HighlightColumnState(
-            //    this, _animationParticle, _targetColumn, _highlightMixer2State);
-            //_highlightMixer1State = new HighlightMixerState(
-            //    this, _animationParticle, _vesselMixer, _highlightColumn1State);
-            //_waitForCloseState = new WaitForPanelCloseState(
-            //    this, _closePanelButton, _highlightMixer1State);
+            _highlightMixer3State = new HighlightMixerState(
+                this, _animationParticle, _vesselMixer, _finishState);
+            _highlightColumn2State = new HighlightColumnState(
+                this, _animationParticle, _targetColumn, _highlightMixer3State);
+            _highlightMixer2State = new HighlightMixerState(
+                this, _animationParticle, _vesselMixer, _highlightColumn2State);
+            _highlightColumn1State = new HighlightColumnState(
+                this, _animationParticle, _targetColumn, _highlightMixer2State);
+            _highlightMixer1State = new HighlightMixerState(
+                this, _animationParticle, _vesselMixer, _highlightColumn1State);
+            _waitForCloseState = new WaitForPanelCloseState(
+                this, _closePanelButton, _highlightMixer1State);
         }
 
         private void OnDestroy()
@@ -75,8 +85,8 @@ namespace Assets.Source.Scripts.Tutorial
             Guard.NotNull(_closePanelButton, nameof(_closePanelButton));
             Guard.NotNull(_panelsPresenter, nameof(_panelsPresenter));
             Guard.NotNull(_vesselMixer, nameof(_vesselMixer));
-            //Guard.NotNull(_targetColumn, nameof(_targetColumn));
-            //Guard.NotNull(_animationParticle, nameof(_animationParticle));
+            Guard.NotNull(_targetColumn, nameof(_targetColumn));
+            Guard.NotNull(_animationParticle, nameof(_animationParticle));
         }
     }
 }

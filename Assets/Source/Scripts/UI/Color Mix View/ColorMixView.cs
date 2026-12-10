@@ -21,7 +21,10 @@ namespace Assets.Source.Scripts.UI.Color_Mix_View
             Guard.NotNull(_mixer, nameof(_mixer));
 
             foreach (Image image in _colorImages)
+            {
                 Guard.NotNull(image, nameof(_colorImages));
+                Guard.NotNull(image.transform.parent, nameof(_colorImages));
+            }
 
             _mixer.MixedColorDelivered += OnMixedColorDelivered;
         }
@@ -35,13 +38,6 @@ namespace Assets.Source.Scripts.UI.Color_Mix_View
         public void Apply(IReadOnlyList<Color> colors)
         {
             Guard.NotNull(colors, nameof(colors));
-
-            if (colors.Count > _colorImages.Length)
-            {
-                Debug.LogWarning(
-                    $"{nameof(ColorMixView)}: {colors.Count} colors, but only {_colorImages.Length} images.");
-            }
-
             _targets.Clear();
             _collected.Clear();
 
@@ -49,7 +45,7 @@ namespace Assets.Source.Scripts.UI.Color_Mix_View
             {
                 bool hasColor = i < colors.Count;
 
-                _colorImages[i].gameObject.SetActive(hasColor);
+                SetSlotVisible(_colorImages[i], hasColor);
 
                 if (hasColor)
                 {
@@ -67,7 +63,13 @@ namespace Assets.Source.Scripts.UI.Color_Mix_View
             _collected.Clear();
 
             foreach (Image image in _colorImages)
-                image.gameObject.SetActive(false);
+                SetSlotVisible(image, false);
+        }
+
+        private void SetSlotVisible(Image colorImage, bool isVisible)
+        {
+            colorImage.gameObject.SetActive(isVisible);
+            colorImage.transform.parent.gameObject.SetActive(isVisible);
         }
 
         private void OnMixedColorDelivered(Color deliveredColor)
@@ -80,6 +82,7 @@ namespace Assets.Source.Scripts.UI.Color_Mix_View
                 _collected[i] = true;
 
                 MarkCollected(i);
+
                 return;
             }
         }

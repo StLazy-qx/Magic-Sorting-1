@@ -1,22 +1,22 @@
-﻿namespace Assets.Source.Scripts.Tutorial
-{
-    public class FinishState : TutorialState
+﻿    namespace Assets.Source.Scripts.Tutorial
     {
-        private readonly TutorialPanelsPresenter _presenter;
-
-        public FinishState(TutorialStateFlow context, TutorialPanelsPresenter presenter)
-            : base(context)
+        public class FinishState : TutorialState
         {
-            _presenter = presenter;
-        }
+            private readonly TutorialPanelsPresenter _presenter;
 
-        public override void Enter()
-        {
-            // Туториал по смешиванию завершен. 
-            // Здесь можно вызвать показ следующей панели или разблокировать управление.
-            // Например: _presenter.ShowWaitPointMechanicsPanel();
-        }
+            public FinishState(TutorialStateFlow context, TutorialPanelsPresenter presenter)
+                : base(context)
+            {
+                _presenter = presenter;
+            }
 
-        public override void Exit() { }
+            public override void Enter()
+            {
+                // Туториал по смешиванию завершен. 
+                // Здесь можно вызвать показ следующей панели или разблокировать управление.
+                // Например: _presenter.ShowWaitPointMechanicsPanel();
+            }
+
+            public override void Exit() { }
+        }
     }
-}

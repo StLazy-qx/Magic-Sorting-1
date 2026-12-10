@@ -15,6 +15,8 @@ namespace Assets.Source.Scripts.Tutorial
 {
     public class TutorialMatchHighlighter : MonoBehaviour
     {
+        private const float ColorEpsilon = 0.01f;
+
         [SerializeField] private GameSessionHandler _gameHandler;
         [SerializeField] private AnimationParticle _animationParticle;
         [SerializeField] private MagicCellRouter _cellRouter;
@@ -31,18 +33,32 @@ namespace Assets.Source.Scripts.Tutorial
         private AsyncTimer _timer;
         private List<MagicColumn> _currentColumns;
         private List<Vessel> _currentVessels;
+        private bool _isPaused;
+
+        public IReadOnlyList<Vessel> ActiveVessels
+        {
+            get
+            {
+                LoadCurrentVessels();
+                return _currentVessels;
+            }
+        }
 
         private void Awake()
         {
             _timer = new AsyncTimer();
             _currentVessels = new List<Vessel>();
             _currentColumns = new List<MagicColumn>();
+            _isPaused = false;
 
             ValidateDependencies();
         }
 
         private void Start()
         {
+            if (_isPaused)
+                return;
+
             _timer.StartTimer(_beginsearchInterval, PerformAnalysis);
         }
 
@@ -110,8 +126,57 @@ namespace Assets.Source.Scripts.Tutorial
             }
         }
 
+        public bool TryFindUpperCell(
+            IReadOnlyList<MagicColumn> columns,
+            Color color,
+            out MagicCell cell)
+        {
+            cell = null;
+
+            if (columns == null)
+                return false;
+
+            foreach (MagicColumn column in columns)
+            {
+                if (column == null || column.gameObject.activeInHierarchy == false)
+                    continue;
+
+                StackMagicCells stack = column.GetComponent<StackMagicCells>();
+
+                if (stack == null)
+                    continue;
+
+                MagicCell upper = stack.GetUpperCell();
+
+                if (upper != null && ColorsMatch(upper.Color, color))
+                {
+                    cell = upper;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public void PauseSearch()
+        {
+            _isPaused = true;
+            _timer.StopTimer();
+            _animationParticle.Stop();
+        }
+
+        public void ResumeSearch()
+        {
+            _isPaused = false;
+            _animationParticle.Stop();
+            _timer.StartTimer(_beginsearchInterval, PerformAnalysis);
+        }
+
         private void OnStartSearchLoopAfterRewarded()
         {
+            if (_isPaused)
+                return;
+
             _animationParticle.Stop();
             UpdateReverseButtonAvailability();
             _timer.StartTimer(0, PerformAnalysis);
@@ -119,6 +184,9 @@ namespace Assets.Source.Scripts.Tutorial
 
         private void OnStartSearchLoop()
         {
+            if (_isPaused)
+                return;
+
             _animationParticle.Stop();
             UpdateReverseButtonAvailability();
             _timer.StartTimer(_searchInterval, PerformAnalysis);
@@ -126,6 +194,9 @@ namespace Assets.Source.Scripts.Tutorial
 
         private void OnStartInitialSearch()
         {
+            if (_isPaused)
+                return;
+
             if (_reverseButton == null)
                 return;
 
@@ -137,6 +208,9 @@ namespace Assets.Source.Scripts.Tutorial
 
         private void OnReverseButtonActivated()
         {
+            if (_isPaused)
+                return;
+
             bool anyCanReverse = false;
 
             LoadCurrentColumns();
@@ -196,6 +270,9 @@ namespace Assets.Source.Scripts.Tutorial
 
         private void PerformAnalysis()
         {
+            if (_isPaused)
+                return;
+
             LoadCurrentColumns();
             LoadCurrentVessels();
             FindMatch();
@@ -319,6 +396,13 @@ namespace Assets.Source.Scripts.Tutorial
             _animationParticle.Play(magicCell.transform.position);
         }
 
+        private bool ColorsMatch(Color a, Color b)
+        {
+            return Mathf.Abs(a.r - b.r) < ColorEpsilon
+                && Mathf.Abs(a.g - b.g) < ColorEpsilon
+                && Mathf.Abs(a.b - b.b) < ColorEpsilon;
+        }
+
         private Button GetComponentButton(Component component)
         {
             if (component == null)
@@ -333,6 +417,7 @@ namespace Assets.Source.Scripts.Tutorial
             Guard.NotNull(_cellRouter, nameof(_cellRouter));
             Guard.NotNull(_magicColumnPool, nameof(_magicColumnPool));
             Guard.NotNull(_vesselPool, nameof(_vesselPool));
+            Guard.NotNull(_vesselFactory, nameof(_vesselFactory));
             Guard.NotNull(_waitingPoint, nameof(_waitingPoint));
         }
     }

@@ -1,9 +1,9 @@
-﻿using Assets.Source.Scripts.Color_Mixing_Mechanics;
+﻿using System.Collections.Generic;
+using Assets.Source.Scripts.Color_Mixing_Mechanics;
 using Assets.Source.Scripts.Extensions;
 using Assets.Source.Scripts.Factory;
 using Assets.Source.Scripts.InteractiveObjects;
 using Assets.Source.Scripts.Pool;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,65 +14,84 @@ namespace Assets.Source.Scripts.Tutorial
         [SerializeField] private Button _closePanelButton;
         [SerializeField] private TutorialPanelsPresenter _panelsPresenter;
         [SerializeField] private VesselMixer _vesselMixer;
-        [SerializeField] private StackMagicCells _targetColumn;
         [SerializeField] private AnimationParticle _animationParticle;
-
         [SerializeField] private MagicColumnPool _columnPool;
         [SerializeField] private ColorColumnDistributor _colorColumnDistributor;
         [SerializeField] private TutorialMatchHighlighter _tutorialMatchHighlighter;
 
+        private TutorialMixTarget _mixTarget;
         private TutorialState _currentState;
         private TutorialState _waitForCloseState;
-        private TutorialState _highlightMixer1State;
-        private TutorialState _highlightColumn1State;
-        private TutorialState _highlightMixer2State;
-        private TutorialState _highlightColumn2State;
-        private TutorialState _highlightMixer3State;
         private TutorialState _finishState;
-
         private IReadOnlyList<MagicColumn> _columns;
-        private int _i = 0;
+        private int _stateChangeCount;
 
         private void Awake()
         {
             ValidateDependencies();
+
+            _mixTarget = new TutorialMixTarget(_tutorialMatchHighlighter);
             InitializeStates();
         }
 
         public void StartTutorial()
         {
+            // Столбы существуют только в плей-моде, поэтому собираем их здесь
             _columns = _columnPool.GetActiveObjects();
 
+            bool hasPair = _mixTarget.TrySelect(
+                _columns,
+                _colorColumnDistributor.TargetPairs,
+                _tutorialMatchHighlighter.ActiveVessels);
+
+            if (hasPair == false)
+            {
+                Debug.LogWarning("TutorialStateFlow: в раунде нет пар для смешивания, туториал не запущен");
+                return;
+            }
+
+            _tutorialMatchHighlighter.PauseSearch();
             ChangeState(_waitForCloseState);
+        }
+
+        public void CompleteTutorial()
+        {
+            _tutorialMatchHighlighter.ResumeSearch();
         }
 
         public void ChangeState(TutorialState newState)
         {
-            _i++;
-            Debug.Log($"Изменения состояния {_i}");
+            if (newState == null)
+            {
+                Debug.LogError("TutorialStateFlow: попытка перейти в null-состояние");
+                return;
+            }
+
+            _stateChangeCount++;
+            Debug.Log($"Изменение состояния {_stateChangeCount}: {newState.GetType().Name}");
 
             _currentState?.Exit();
-
             _currentState = newState;
-
             _currentState.Enter();
         }
 
         private void InitializeStates()
         {
             _finishState = new FinishState(this, _panelsPresenter);
-            _highlightMixer3State = new HighlightMixerState(
+
+            var highlightMixer3 = new HighlightMixerState(
                 this, _animationParticle, _vesselMixer, _finishState);
-            _highlightColumn2State = new HighlightColumnState(
-                this, _animationParticle, _targetColumn, _highlightMixer3State);
-            _highlightMixer2State = new HighlightMixerState(
-                this, _animationParticle, _vesselMixer, _highlightColumn2State);
-            _highlightColumn1State = new HighlightColumnState(
-                this, _animationParticle, _targetColumn, _highlightMixer2State);
-            _highlightMixer1State = new HighlightMixerState(
-                this, _animationParticle, _vesselMixer, _highlightColumn1State);
+            var highlightColumn2 = new HighlightColumnState(
+                this, _animationParticle, _mixTarget, highlightMixer3);
+            var highlightMixer2 = new HighlightMixerState(
+                this, _animationParticle, _vesselMixer, highlightColumn2);
+            var highlightColumn1 = new HighlightColumnState(
+                this, _animationParticle, _mixTarget, highlightMixer2);
+            var highlightMixer1 = new HighlightMixerState(
+                this, _animationParticle, _vesselMixer, highlightColumn1);
+
             _waitForCloseState = new WaitForPanelCloseState(
-                this, _closePanelButton, _highlightMixer1State);
+                this, _closePanelButton, highlightMixer1);
         }
 
         private void OnDestroy()
@@ -85,8 +104,10 @@ namespace Assets.Source.Scripts.Tutorial
             Guard.NotNull(_closePanelButton, nameof(_closePanelButton));
             Guard.NotNull(_panelsPresenter, nameof(_panelsPresenter));
             Guard.NotNull(_vesselMixer, nameof(_vesselMixer));
-            Guard.NotNull(_targetColumn, nameof(_targetColumn));
             Guard.NotNull(_animationParticle, nameof(_animationParticle));
+            Guard.NotNull(_columnPool, nameof(_columnPool));
+            Guard.NotNull(_colorColumnDistributor, nameof(_colorColumnDistributor));
+            Guard.NotNull(_tutorialMatchHighlighter, nameof(_tutorialMatchHighlighter));
         }
     }
 }

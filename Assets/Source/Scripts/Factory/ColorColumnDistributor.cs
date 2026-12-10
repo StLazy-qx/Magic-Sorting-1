@@ -22,8 +22,12 @@ namespace Assets.Source.Scripts.Factory
 
         public bool HasTarget => _splitter != null && _splitter.HasTarget;
 
+        //это свойства или методы?
         public IReadOnlyList<Color> TargetColors
             => _splitter?.TargetColors ?? Array.Empty<Color>();
+
+        public IReadOnlyList<ColorPair> TargetPairs
+            => _splitter?.TargetPairs ?? Array.Empty<ColorPair>();
 
         public void Initialize(
             ColorRecipes colorRecipes,

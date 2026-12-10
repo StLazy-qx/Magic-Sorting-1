@@ -13,8 +13,11 @@ namespace Assets.Source.Scripts.Colorize
         private readonly ColorConverter _converter;
         private readonly HashSet<IColorStrategy> _roundColors;
         private readonly List<Color> _targetColors = new();
+        private readonly List<ColorPair> _targetPairs = new();
 
         private int _remainingSplits;
+
+        public IReadOnlyList<ColorPair> TargetPairs => _targetPairs;
 
         public ColorSplitter(
             ColorRecipes recipes,
@@ -70,7 +73,9 @@ namespace Assets.Source.Scripts.Colorize
 
             first = _converter.TransformStrategyToColor(pair.First);
             second = _converter.TransformStrategyToColor(pair.Second);
+            Color result = _converter.TransformStrategyToColor(strategy);
 
+            _targetColors.Add(result);
             _targetColors.Add(_converter.TransformStrategyToColor(strategy));
             _remainingSplits--;
 

@@ -164,13 +164,13 @@ namespace Assets.Source.Scripts.GameBehaviour
 
             if (settings == null)
             {
-                Debug.LogError($"[{GetType().Name}] DifficultySettings для {level} не найдены.");
+                Debug.Log($"[{GetType().Name}] DifficultySettings для {level} не найдены.");
                 return UniTask.CompletedTask;
             }
 
             if (_roundLauncher == null)
             {
-                Debug.LogError(
+                Debug.Log(
                     $"[{GetType().Name}] RoundLauncher не создан. " +
                     "Composition Root должен вызвать SetColorContext().");
                 return UniTask.CompletedTask;

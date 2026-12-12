@@ -76,7 +76,7 @@ namespace Assets.Source.Scripts.Tutorial
                 if (isWarned == false && waitedFrames >= WarningAfterFrames)
                 {
                     isWarned = true;
-                    Debug.LogWarning("HighlightColumnState: нужный цвет пары не появился сверху ни в одном столбе");
+                    Debug.Log("HighlightColumnState: нужный цвет пары не появился сверху ни в одном столбе");
                 }
             }
 

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Threading;
 using Assets.Source.Scripts.Color_Mixing_Mechanics;
 using Assets.Source.Scripts.Colorize;
 using Assets.Source.Scripts.Extensions;
@@ -25,6 +26,7 @@ namespace Assets.Source.Scripts.Tutorial
 
         private readonly List<StackMagicCells> _stacks = new();
 
+        private CancellationTokenSource _startCts;
         private TutorialState _currentState;
         private TutorialState _startState;
         private TutorialState _finishState;
@@ -41,10 +43,13 @@ namespace Assets.Source.Scripts.Tutorial
         {
             ValidateDependencies();
             InitializeStates();
+
+            _colorColumnDistributor.SetGuaranteedSplit(true);
         }
 
         private void OnDestroy()
         {
+            CancelPendingStart();
             _currentState?.Exit();
         }
 
@@ -55,31 +60,48 @@ namespace Assets.Source.Scripts.Tutorial
 
             _isRunning = true;
 
-            StartTutorialNextFrameAsync().Forget();
+            CancelPendingStart();
+            _startCts = CancellationTokenSource.CreateLinkedTokenSource(
+                this.GetCancellationTokenOnDestroy());
+
+            StartTutorialNextFrameAsync(_startCts.Token).Forget();
         }
 
         public void CompleteTutorial()
         {
-            _isRunning = false;
-            _hasPair = false;
-            _animationParticle.Stop();
+            ResetFlow();
+        }
 
-            Debug.Log("TutorialStateFlow: обучение смешиванию завершено");
+        public void ResetFlow()
+        {
+            CancelPendingStart();
+            _currentState?.Exit();
+
+            _currentState = null;
+
+            _stacks.Clear();
+
+            _hasPair = false;
+            _isFirstCollected = false;
+            _isSecondCollected = false;
+            _isPendingFirst = false;
+            _isRunning = false;
+            _stateChangeCount = 0;
+
+            _animationParticle.Stop();
         }
 
         public void ChangeState(TutorialState newState)
         {
             if (newState == null)
-            {
-                Debug.LogError("TutorialStateFlow: попытка перейти в null-состояние");
                 return;
-            }
 
             _stateChangeCount++;
-            Debug.Log($"Изменение состояния {_stateChangeCount}: {newState.GetType().Name}");
 
             _currentState?.Exit();
+
             _currentState = newState;
+
             _currentState.Enter();
         }
 
@@ -113,28 +135,33 @@ namespace Assets.Source.Scripts.Tutorial
                 _isSecondCollected = true;
         }
 
-        private async UniTaskVoid StartTutorialNextFrameAsync()
+        private async UniTaskVoid StartTutorialNextFrameAsync(CancellationToken token)
         {
-            // Даём кнопке закрыть панель и снять паузу, прежде чем включать подсветку
-            await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
+            await UniTask.Yield(PlayerLoopTiming.Update, token);
 
-            // Столбы существуют только в плей-моде, поэтому собираем стеки здесь
             CacheStacks();
 
             if (TrySelectPair() == false)
             {
                 _isRunning = false;
-                Debug.LogWarning("TutorialStateFlow: в раунде нет пар для смешивания, туториал не запущен");
+
                 return;
             }
 
             ChangeState(_startState);
         }
 
+        private void CancelPendingStart()
+        {
+            _startCts?.Cancel();
+            _startCts?.Dispose();
+
+            _startCts = null;
+        }
+
         private void InitializeStates()
         {
             _finishState = new FinishState(this, _panelsPresenter);
-
             var highlightMixer3 = new HighlightMixerState(
                 this, _animationParticle, _vesselMixer, _finishState);
             var highlightColumn2 = new HighlightColumnState(
@@ -143,7 +170,6 @@ namespace Assets.Source.Scripts.Tutorial
                 this, _animationParticle, _vesselMixer, highlightColumn2);
             var highlightColumn1 = new HighlightColumnState(
                 this, _animationParticle, highlightMixer2);
-
             _startState = new HighlightMixerState(
                 this, _animationParticle, _vesselMixer, highlightColumn1);
         }
@@ -154,11 +180,12 @@ namespace Assets.Source.Scripts.Tutorial
 
             foreach (MagicColumn column in _columnPool.GetActiveObjects())
             {
-                if (column != null && column.TryGetComponent(out StackMagicCells stack))
+                if (column != null && column.
+                    TryGetComponent(out StackMagicCells stack))
+                {
                     _stacks.Add(stack);
+                }
             }
-
-            Debug.Log($"TutorialStateFlow: найдено стеков {_stacks.Count}");
         }
 
         private bool TrySelectPair()
@@ -166,13 +193,11 @@ namespace Assets.Source.Scripts.Tutorial
             _hasPair = false;
             _isFirstCollected = false;
             _isSecondCollected = false;
-
             IReadOnlyList<ColorPair> pairs = _colorColumnDistributor.TargetPairs;
 
             if (pairs.Count == 0)
                 return false;
 
-            // Пара, результат которой нужен одному из активных сосудов
             foreach (Vessel vessel in _vesselFactory.Objects)
             {
                 if (vessel == null || vessel.IsActive == false)
@@ -185,7 +210,6 @@ namespace Assets.Source.Scripts.Tutorial
                 }
             }
 
-            // Подходящего активного сосуда нет — берём первую пару
             return SelectPair(pairs[0]);
         }
 
@@ -194,7 +218,6 @@ namespace Assets.Source.Scripts.Tutorial
             _pair = pair;
             _hasPair = true;
 
-            Debug.Log($"TutorialStateFlow: пара {pair.First} + {pair.Second} -> {pair.Result}");
             return true;
         }
 
@@ -212,6 +235,7 @@ namespace Assets.Source.Scripts.Tutorial
                 if (upper != null && ColorsMatch(upper.Color, color))
                 {
                     cell = upper;
+
                     return true;
                 }
             }

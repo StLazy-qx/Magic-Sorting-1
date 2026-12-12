@@ -14,16 +14,16 @@ namespace Assets.Source.Scripts.Colorize
         private readonly HashSet<IColorStrategy> _roundColors;
         private readonly List<Color> _targetColors = new();
         private readonly List<ColorPair> _targetPairs = new();
+        private readonly bool _isGuaranteed;
 
         private int _remainingSplits;
-
-        public IReadOnlyList<ColorPair> TargetPairs => _targetPairs;
 
         public ColorSplitter(
             ColorRecipes recipes,
             ColorConverter converter,
             IEnumerable<IColorStrategy> roundColors,
-            int splitsCount)
+            int splitsCount,
+            bool isGuaranteed = false)
         {
             if (recipes == null)
                 throw new ArgumentNullException(nameof(recipes));
@@ -38,10 +38,12 @@ namespace Assets.Source.Scripts.Colorize
             _converter = converter;
             _roundColors = new HashSet<IColorStrategy>(roundColors);
             _remainingSplits = splitsCount;
+            _isGuaranteed = isGuaranteed;
         }
 
         public bool HasTarget => _targetColors.Count > 0;
         public IReadOnlyList<Color> TargetColors => _targetColors;
+        public IReadOnlyList<ColorPair> TargetPairs => _targetPairs;
 
         public bool TrySplit(
             Color color,
@@ -56,7 +58,8 @@ namespace Assets.Source.Scripts.Colorize
             if (_remainingSplits <= 0 || columnFreeSlots < CellsPerSplit)
                 return false;
 
-            if (Random.value >= GetSplitChance(totalFreeSlots))
+            if (_isGuaranteed == false
+                && Random.value >= GetSplitChance(totalFreeSlots))
                 return false;
 
             IColorStrategy strategy = _converter.TransformColorToStrategy(color);
@@ -76,7 +79,8 @@ namespace Assets.Source.Scripts.Colorize
             Color result = _converter.TransformStrategyToColor(strategy);
 
             _targetColors.Add(result);
-            _targetColors.Add(_converter.TransformStrategyToColor(strategy));
+            _targetPairs.Add(new ColorPair(result, first, second));
+
             _remainingSplits--;
 
             return true;

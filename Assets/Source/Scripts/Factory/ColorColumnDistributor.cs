@@ -11,18 +11,18 @@ namespace Assets.Source.Scripts.Factory
 {
     public class ColorColumnDistributor : MonoBehaviour
     {
+        private readonly RandomColumnSelector _columnSelector = new();
+
         [SerializeField] private MagicColumnPool _columnPool;
         [SerializeField] private EntryListColorPool _colorPool;
         [SerializeField] private MageDescribingColorsPanels _mageDescribingColors;
-
-        private readonly RandomColumnSelector _columnSelector = new();
-
+        
+        private bool _isGuaranteedSplit;
         private ColorSplitter _splitter;
         private ColorMixView _colorMixView;
 
         public bool HasTarget => _splitter != null && _splitter.HasTarget;
 
-        //это свойства или методы?
         public IReadOnlyList<Color> TargetColors
             => _splitter?.TargetColors ?? Array.Empty<Color>();
 
@@ -39,7 +39,13 @@ namespace Assets.Source.Scripts.Factory
                 colorRecipes,
                 colorConverter,
                 roundColors,
-                countMixColors);
+                countMixColors,
+                _isGuaranteedSplit);
+        }
+
+        public void SetGuaranteedSplit(bool isGuaranteed)
+        {
+            _isGuaranteedSplit = isGuaranteed;
         }
 
         public void SetColorMixView(ColorMixView colorMixView)
@@ -79,6 +85,9 @@ namespace Assets.Source.Scripts.Factory
                     column.AddCell(color);
                 }
             }
+
+            Debug.Log($"Distribute: splitter #{_splitter.GetHashCode()}, целей {_splitter.TargetColors.Count}, " +
+          $"colorMixView {(_colorMixView != null ? "есть" : "NULL")}");
 
             if (_colorMixView != null)
                 _colorMixView.Apply(_splitter.TargetColors);

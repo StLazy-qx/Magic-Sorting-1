@@ -14,12 +14,16 @@ namespace Assets.Source.Scripts.Tutorial
         private const int ColorMixMechanicsPanelIndex = 1;
         private const int WaitPointMechanicsPanelIndex = 2;
         private const int ReverseMechanicsPanelIndex = 3;
+        private const int CloseVesselMechanicsPanelIndex = 4;
         private const int AmountCellActionColorMixMechanics = 2;
         private const int AmountCellActionWaitingMechanics = 4;
+        private const int AmountCloseVessel = 7;
         private const int ReverseMechanicsRoundIndex = 1;
         private const float MechanicsPanelDelay = 1.7f;
 
-        private readonly AsyncTimer _asyncTimer = new AsyncTimer();
+        private readonly AsyncTimer _colorMixTimer = new AsyncTimer();
+        private readonly AsyncTimer _waitPointTimer = new AsyncTimer();
+        private readonly AsyncTimer _closeVesselTimer = new AsyncTimer();
 
         [SerializeField] private TutorialGameHandler _gameHandler;
         [SerializeField] private TutorialStateFlow _tutorialStateFlow;
@@ -29,8 +33,9 @@ namespace Assets.Source.Scripts.Tutorial
         [SerializeField] private Panel[] _panels;
 
         private int _cellActionCount;
-        private bool _IsShowWaitPointMechanics;
-        private bool _IsShowColorMixMechanics;
+        private bool _isShowColorMixMechanics;
+        private bool _isShowWaitPointMechanics;
+        private bool _isShowCloseVesselMechanics;
 
         private void Awake()
         {
@@ -42,8 +47,9 @@ namespace Assets.Source.Scripts.Tutorial
             Guard.NotNullOrEmpty(_panels, nameof(_panels));
 
             _cellActionCount = 0;
-            _IsShowWaitPointMechanics = false;
-            _IsShowColorMixMechanics = false;
+            _isShowColorMixMechanics = false;
+            _isShowWaitPointMechanics = false;
+            _isShowCloseVesselMechanics = false;
         }
 
         private void Start()
@@ -63,8 +69,12 @@ namespace Assets.Source.Scripts.Tutorial
             _magicCellRouter.CellDeparturing -= OnAddCellAction;
             _magicCellRouter.WaitingPointUsing -= OnWaitingPointPlaceUsed;
             _gameHandler.TutorialRoundStarted -= OnTutorialRoundStarted;
+
             _colorMixPanelCloseButton.onClick.RemoveListener(OnColorMixPanelClosed);
-            _asyncTimer.StopTimer();
+
+            _colorMixTimer.StopTimer();
+            _waitPointTimer.StopTimer();
+            _closeVesselTimer.StopTimer();
         }
 
         public void ShowBeginPanel()
@@ -101,37 +111,48 @@ namespace Assets.Source.Scripts.Tutorial
 
             if (_cellActionCount >= AmountCellActionWaitingMechanics)
                 TryShowWaitingPointMechanicsPanel();
-        }
 
-        private void TryShowWaitingPointMechanicsPanel()
-        {
-            if (_IsShowWaitPointMechanics)
-                return;
-
-            _IsShowWaitPointMechanics = true;
-
-            ShowWaitPointMechanicsPanel();
+            if (_cellActionCount >= AmountCloseVessel)
+                TryShowCloseVesselMechanicsPanel();
         }
 
         private void TryShowColorMixMechanicsPanel()
         {
-            if (_IsShowColorMixMechanics)
+            if (_isShowColorMixMechanics)
                 return;
 
-            _IsShowColorMixMechanics = true;
+            _isShowColorMixMechanics = true;
 
-            ShowColorMixtMechanicsPanel();
+            ShowColorMixMechanicsPanel();
         }
 
-        private void ShowColorMixtMechanicsPanel()
+        private void TryShowWaitingPointMechanicsPanel()
         {
-            _asyncTimer.StopTimer();
-            _asyncTimer.StartTimer(
+            if (_isShowWaitPointMechanics)
+                return;
+
+            _isShowWaitPointMechanics = true;
+
+            ShowWaitPointMechanicsPanel();
+        }
+
+        private void TryShowCloseVesselMechanicsPanel()
+        {
+            if (_isShowCloseVesselMechanics)
+                return;
+
+            _isShowCloseVesselMechanics = true;
+
+            ShowCloseVesselMechanicsPanel();
+        }
+
+        private void ShowColorMixMechanicsPanel()
+        {
+            _colorMixTimer.StartTimer(
                 MechanicsPanelDelay,
                 () =>
                 {
-                    _gameHandler.PauseGame();
-                    _panels[ColorMixMechanicsPanelIndex].Open();
+                    OpenMechanicsPanel(ColorMixMechanicsPanelIndex);
 
                     // Поток стартует по закрытию именно этой панели
                     _colorMixPanelCloseButton.onClick.RemoveListener(OnColorMixPanelClosed);
@@ -139,22 +160,30 @@ namespace Assets.Source.Scripts.Tutorial
                 });
         }
 
+        private void ShowWaitPointMechanicsPanel()
+        {
+            _waitPointTimer.StartTimer(
+                MechanicsPanelDelay,
+                () => OpenMechanicsPanel(WaitPointMechanicsPanelIndex));
+        }
+
+        private void ShowCloseVesselMechanicsPanel()
+        {
+            _closeVesselTimer.StartTimer(
+                MechanicsPanelDelay,
+                () => OpenMechanicsPanel(CloseVesselMechanicsPanelIndex));
+        }
+
+        private void OpenMechanicsPanel(int panelIndex)
+        {
+            _gameHandler.PauseGame();
+            _panels[panelIndex].Open();
+        }
+
         private void OnColorMixPanelClosed()
         {
             _colorMixPanelCloseButton.onClick.RemoveListener(OnColorMixPanelClosed);
             _tutorialStateFlow.StartTutorial();
-        }
-
-        private void ShowWaitPointMechanicsPanel()
-        {
-            _asyncTimer.StopTimer();
-            _asyncTimer.StartTimer(
-                MechanicsPanelDelay,
-                () =>
-                {
-                    _gameHandler.PauseGame();
-                    _panels[WaitPointMechanicsPanelIndex].Open();
-                });
         }
     }
 }

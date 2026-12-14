@@ -7,6 +7,7 @@ using Assets.Source.Scripts.Factory;
 using Assets.Source.Scripts.InteractiveObjects;
 using Assets.Source.Scripts.MagicCells;
 using Assets.Source.Scripts.Pool;
+using Assets.Source.Scripts.UI.Tutorial;
 using Assets.Source.Scripts.Vessels;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -19,7 +20,7 @@ namespace Assets.Source.Scripts.Tutorial
 
         [SerializeField] private TutorialPanelsPresenter _panelsPresenter;
         [SerializeField] private VesselMixer _vesselMixer;
-        [SerializeField] private AnimationParticle _animationParticle;
+        [SerializeField] private TutorialPointer _pointer;
         [SerializeField] private MagicColumnPool _columnPool;
         [SerializeField] private ColorColumnDistributor _colorColumnDistributor;
         [SerializeField] private VesselFactory _vesselFactory;
@@ -88,7 +89,7 @@ namespace Assets.Source.Scripts.Tutorial
             _isRunning = false;
             _stateChangeCount = 0;
 
-            _animationParticle.Stop();
+            _pointer.Hide();
         }
 
         public void ChangeState(TutorialState newState)
@@ -163,15 +164,15 @@ namespace Assets.Source.Scripts.Tutorial
         {
             _finishState = new FinishState(this, _panelsPresenter);
             var highlightMixer3 = new HighlightMixerState(
-                this, _animationParticle, _vesselMixer, _finishState);
+                this, _pointer, _vesselMixer, _finishState);
             var highlightColumn2 = new HighlightColumnState(
-                this, _animationParticle, highlightMixer3);
+                this, _pointer, highlightMixer3);
             var highlightMixer2 = new HighlightMixerState(
-                this, _animationParticle, _vesselMixer, highlightColumn2);
+                this, _pointer, _vesselMixer, highlightColumn2);
             var highlightColumn1 = new HighlightColumnState(
-                this, _animationParticle, highlightMixer2);
+                this, _pointer, highlightMixer2);
             _startState = new HighlightMixerState(
-                this, _animationParticle, _vesselMixer, highlightColumn1);
+                this, _pointer, _vesselMixer, highlightColumn1);
         }
 
         private void CacheStacks()
@@ -254,7 +255,8 @@ namespace Assets.Source.Scripts.Tutorial
         {
             Guard.NotNull(_panelsPresenter, nameof(_panelsPresenter));
             Guard.NotNull(_vesselMixer, nameof(_vesselMixer));
-            Guard.NotNull(_animationParticle, nameof(_animationParticle));
+            //Guard.NotNull(_animationParticle, nameof(_animationParticle));
+            Guard.NotNull(_pointer, nameof(_pointer));
             Guard.NotNull(_columnPool, nameof(_columnPool));
             Guard.NotNull(_colorColumnDistributor, nameof(_colorColumnDistributor));
             Guard.NotNull(_vesselFactory, nameof(_vesselFactory));

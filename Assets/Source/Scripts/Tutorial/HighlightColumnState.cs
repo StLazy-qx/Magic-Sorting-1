@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Threading;
 using Assets.Source.Scripts.MagicCells;
-using Assets.Source.Scripts.Pool;
+using Assets.Source.Scripts.UI.Tutorial;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
 
 namespace Assets.Source.Scripts.Tutorial
 {
@@ -12,7 +11,7 @@ namespace Assets.Source.Scripts.Tutorial
         private const int StableFramesRequired = 3;
         private const int WarningAfterFrames = 300;
 
-        private readonly AnimationParticle _particle;
+        private readonly TutorialPointer _pointer;
         private readonly TutorialState _nextState;
 
         private CancellationTokenSource _cts;
@@ -21,11 +20,11 @@ namespace Assets.Source.Scripts.Tutorial
 
         public HighlightColumnState(
             TutorialStateFlow context,
-            AnimationParticle particle,
+            TutorialPointer pointer,
             TutorialState nextState)
             : base(context)
         {
-            _particle = particle;
+            _pointer = pointer;
             _nextState = nextState;
         }
 
@@ -41,7 +40,8 @@ namespace Assets.Source.Scripts.Tutorial
             _cts?.Dispose();
             _cts = null;
 
-            _particle.Stop();
+            if (_pointer != null)
+                _pointer.Hide();
 
             if (_targetCell != null && _onCellClicked != null)
                 _targetCell.Interacted -= _onCellClicked;
@@ -57,8 +57,6 @@ namespace Assets.Source.Scripts.Tutorial
             int waitedFrames = 0;
             bool isWarned = false;
 
-            // Ждём, пока нужная клетка окажется сверху и перестанет меняться,
-            // чтобы взять позицию не у летящей клетки
             while (stableFrames < StableFramesRequired)
             {
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
@@ -76,17 +74,11 @@ namespace Assets.Source.Scripts.Tutorial
                 if (isWarned == false && waitedFrames >= WarningAfterFrames)
                 {
                     isWarned = true;
-                    Debug.Log("HighlightColumnState: нужный цвет пары не появился сверху ни в одном столбе");
                 }
             }
 
-            // Повторный вызов фиксирует, какой ингредиент пары подсвечен
             Context.TryGetNextTargetCell(out _targetCell);
-
-            Vector3 position = _targetCell.transform.position;
-            Debug.Log($"HighlightColumnState: подсветка {_targetCell.name} в {position}");
-
-            _particle.Play(position);
+            _pointer.Show(_targetCell.transform);
 
             _onCellClicked = OnCellClicked;
             _targetCell.Interacted += _onCellClicked;

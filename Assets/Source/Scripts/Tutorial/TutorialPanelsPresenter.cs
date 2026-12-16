@@ -16,7 +16,7 @@ namespace Assets.Source.Scripts.Tutorial
         private const int ReverseMechanicsPanelIndex = 3;
         private const int CloseVesselMechanicsPanelIndex = 4;
         private const int AmountCellActionColorMixMechanics = 2;
-        private const int AmountCellActionWaitingMechanics = 4;
+        private const int AmountCellActionWaitingMechanics = 6;
         private const int AmountCloseVessel = 7;
         private const int ReverseMechanicsRoundIndex = 1;
         private const float MechanicsPanelDelay = 1.7f;

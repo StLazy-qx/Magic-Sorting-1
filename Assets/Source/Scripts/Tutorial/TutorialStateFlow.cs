@@ -163,17 +163,22 @@ namespace Assets.Source.Scripts.Tutorial
 
         private void InitializeStates()
         {
+            MagicMixer magicMixer = _vesselMixer.GetComponent<MagicMixer>();
+            Guard.NotNull(magicMixer, nameof(magicMixer));
+
             _finishState = new FinishState(this, _pointer);
-            var highlightMixer3 = new HighlightMixerState(
-                this, _pointer, _vesselMixer, _finishState, clicksToExit: 0);
+
+            var waitDelivery = new WaitMixedCellDeliveryState(
+                this, _pointer, magicMixer, _finishState);
             var highlightColumn2 = new HighlightColumnState(
-                this, _pointer, highlightMixer3);
+                this, _pointer, waitDelivery);
             var highlightMixer2 = new HighlightMixerState(
-                this, _pointer, _vesselMixer, highlightColumn2, clicksToExit: 1);
+                this, _pointer, _vesselMixer, highlightColumn2);
             var highlightColumn1 = new HighlightColumnState(
                 this, _pointer, highlightMixer2);
+
             _startState = new HighlightMixerState(
-                this, _pointer, _vesselMixer, highlightColumn1, clicksToExit: 1);
+                this, _pointer, _vesselMixer, highlightColumn1);
         }
 
         private void CacheStacks()

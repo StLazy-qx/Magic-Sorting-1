@@ -36,16 +36,7 @@ namespace Assets.Source.Scripts.Composition_Root
                 (_roundProgressDisplay, nameof(_roundProgressDisplay)));
         }
 
-        protected override void InitializeSceneDependencies()
-        {
-#if UNITY_EDITOR
-            if (_seedDebugRatings)
-            {
-                // Полное имя: в билде namespace DebugTools не существует.
-                Assets.Source.Scripts.DebugTools.DebugSavesSeeder.SeedScenario(_gameModeDataProvider);
-            }
-#endif
-        }
+        protected override void InitializeSceneDependencies() {}
 
         protected override IEnumerator InitializeFactoriesAsync()
         {
@@ -56,7 +47,13 @@ namespace Assets.Source.Scripts.Composition_Root
 
         protected override void OnPipelineCompleted()
         {
-            // Меню перечитывает снимок сейва: после игры он устаревает.
+#if UNITY_EDITOR
+            if (_seedDebugRatings)
+            {
+                Assets.Source.Scripts.DebugTools.DebugSavesSeeder.SeedScenario(_gameModeDataProvider);
+            }
+#endif
+
             _playerProgress.Reload();
             _modePanelsPresenter.Initialize();
             _roundProgressDisplay.Initialize();

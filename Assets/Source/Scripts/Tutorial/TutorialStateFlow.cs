@@ -100,9 +100,7 @@ namespace Assets.Source.Scripts.Tutorial
             _stateChangeCount++;
 
             _currentState?.Exit();
-
-            if (_pointer != null)
-                _pointer.Hide();
+            _pointer.Hide();
 
             _currentState = newState;
 
@@ -165,17 +163,17 @@ namespace Assets.Source.Scripts.Tutorial
 
         private void InitializeStates()
         {
-            _finishState = new FinishState(this, _panelsPresenter);
+            _finishState = new FinishState(this, _pointer);
             var highlightMixer3 = new HighlightMixerState(
-                this, _pointer, _vesselMixer, _finishState);
+                this, _pointer, _vesselMixer, _finishState, clicksToExit: 0);
             var highlightColumn2 = new HighlightColumnState(
                 this, _pointer, highlightMixer3);
             var highlightMixer2 = new HighlightMixerState(
-                this, _pointer, _vesselMixer, highlightColumn2);
+                this, _pointer, _vesselMixer, highlightColumn2, clicksToExit: 1);
             var highlightColumn1 = new HighlightColumnState(
                 this, _pointer, highlightMixer2);
             _startState = new HighlightMixerState(
-                this, _pointer, _vesselMixer, highlightColumn1);
+                this, _pointer, _vesselMixer, highlightColumn1, clicksToExit: 1);
         }
 
         private void CacheStacks()

@@ -561683,7 +561683,7 @@ MonoBehaviour:
   _storeItemFactory: {fileID: 239844989}
   _modePanelsPresenter: {fileID: 1250419259}
   _roundProgressDisplay: {fileID: 1250419260}
-  _seedDebugRatings: 0
+  _seedDebugRatings: 1
 --- !u!1 &1195517950
 GameObject:
   m_ObjectHideFlags: 0

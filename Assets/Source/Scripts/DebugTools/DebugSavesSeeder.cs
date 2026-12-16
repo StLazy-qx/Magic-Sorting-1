@@ -12,9 +12,9 @@ namespace Assets.Source.Scripts.DebugTools
         /// Easy пройден полностью на Good (3★), Medium частично, Hard не тронут (звёзд нет).
         public static void SeedScenario(IGameModeDataProvider modes)
         {
-            if (YG2.saves == null || YG2.saves.RoundRatings == null)
+            if (AreSavesReady() == false)
             {
-                Debug.LogWarning("[DebugSavesSeeder] Сейвы не инициализированы — сид пропущен.");
+                Debug.LogWarning("[DebugSavesSeeder] YG2 SDK не инициализирован — сид пропущен.");
 
                 return;
             }
@@ -30,8 +30,12 @@ namespace Assets.Source.Scripts.DebugTools
 
         public static void SeedRandom(IGameModeDataProvider modes)
         {
-            if (YG2.saves == null || YG2.saves.RoundRatings == null)
+            if (AreSavesReady() == false)
+            {
+                Debug.LogWarning("[DebugSavesSeeder] YG2 SDK не инициализирован — сид пропущен.");
+
                 return;
+            }
 
             Clear();
             YG2.saves.Round.DebugSeedRoundNumber(1);
@@ -44,10 +48,22 @@ namespace Assets.Source.Scripts.DebugTools
 
         public static void Clear()
         {
+            if (AreSavesReady() == false)
+            {
+                Debug.LogWarning("[DebugSavesSeeder] Не удалось очистить сейвы: YG2 SDK не инициализирован.");
+
+                return;
+            }
+
             YG2.saves.RoundRatingEntries.Clear();
             YG2.saves.RoundRatings.Rebuild();
             YG2.SaveProgress();
         }
+
+        private static bool AreSavesReady()
+            => YG2.saves != null &&
+               YG2.saves.RoundRatings != null &&
+               YG2.saves.Round != null;
 
         private static void SeedMode(GameMode mode, int lastRound, RoundRating rating)
         {

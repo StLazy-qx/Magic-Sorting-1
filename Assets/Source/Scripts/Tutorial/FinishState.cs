@@ -1,20 +1,23 @@
-﻿    namespace Assets.Source.Scripts.Tutorial
+﻿using Assets.Source.Scripts.UI.Tutorial;
+
+namespace Assets.Source.Scripts.Tutorial
+{
+    public class FinishState : TutorialState
     {
-        public class FinishState : TutorialState
+        private readonly TutorialPointer _pointer;
+
+        public FinishState(TutorialStateFlow context, TutorialPointer pointer)
+            : base(context)
         {
-            private readonly TutorialPanelsPresenter _presenter;
-
-            public FinishState(TutorialStateFlow context, TutorialPanelsPresenter presenter)
-                : base(context)
-            {
-                _presenter = presenter;
-            }
-
-            public override void Enter()
-            {
-                Context.CompleteTutorial();
-            }
-
-            public override void Exit() { }
+            _pointer = pointer;
         }
+
+        public override void Enter()
+        {
+            _pointer.Hide();
+            Context.CompleteTutorial();
+        }
+
+        public override void Exit() { }
     }
+}

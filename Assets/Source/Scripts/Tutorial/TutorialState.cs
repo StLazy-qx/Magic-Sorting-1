@@ -1,21 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using System.Threading.Tasks;
 
-namespace Assets.Source.Scripts.Tutorial
-{
-    public abstract class TutorialState
+    namespace Assets.Source.Scripts.Tutorial
     {
-        protected readonly TutorialStateFlow Context;
-
-        protected TutorialState(TutorialStateFlow context)
+        public abstract class TutorialState
         {
-            Context = context;
-        }
+            protected readonly TutorialStateFlow Context;
 
-        public abstract void Enter();
-        public abstract void Exit();
+            protected TutorialState(TutorialStateFlow context)
+            {
+                Context = context;
+            }
+
+            public abstract void Enter();
+            public abstract void Exit();
+        }
     }
-}

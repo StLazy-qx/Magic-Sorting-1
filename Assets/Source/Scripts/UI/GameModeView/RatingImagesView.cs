@@ -10,12 +10,16 @@ namespace Assets.Source.Scripts.UI.GameModeView
     {
         [SerializeField] private Image[] _stars;
 
-        private void Awake()
+        // Stateless-хелпер без зависимостей: создаём сами, DI в UI не тащим.
+        private readonly RoundRatingStars _ratingStars = new RoundRatingStars();
+
+        protected override void Awake()
         {
             Guard.NotNullOrEmpty(_stars, nameof(_stars));
+            base.Awake();
         }
 
         protected override void Apply(RoundRating rating)
-            => RoundRatingStars.Apply(_stars, rating);
+            => _ratingStars.Apply(_stars, rating);
     }
 }

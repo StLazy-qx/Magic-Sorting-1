@@ -101,6 +101,9 @@ namespace Assets.Source.Scripts.Tutorial
 
             _currentState?.Exit();
 
+            if (_pointer != null)
+                _pointer.Hide();
+
             _currentState = newState;
 
             _currentState.Enter();
@@ -255,7 +258,6 @@ namespace Assets.Source.Scripts.Tutorial
         {
             Guard.NotNull(_panelsPresenter, nameof(_panelsPresenter));
             Guard.NotNull(_vesselMixer, nameof(_vesselMixer));
-            //Guard.NotNull(_animationParticle, nameof(_animationParticle));
             Guard.NotNull(_pointer, nameof(_pointer));
             Guard.NotNull(_columnPool, nameof(_columnPool));
             Guard.NotNull(_colorColumnDistributor, nameof(_colorColumnDistributor));

@@ -12,6 +12,9 @@ namespace Assets.Source.Scripts.Player
     public class PlayerProgress : IInitializable
     {
         private const int FirstRoundNumber = 1;
+        private const int BadRoundStars = (int)RoundRating.Bad;
+        private const int MinModeStars = (int)RoundRating.Bad;
+        private const int MaxModeStars = (int)RoundRating.Good;
 
         private bool _isInitialized;
         private int _roundNumber = FirstRoundNumber;
@@ -23,15 +26,16 @@ namespace Assets.Source.Scripts.Player
         public int CurrentRoundNumber => _roundNumber;
         public GameMode CurrentMode => _currentMode;
 
-        //[Obsolete("Временная заглушка этапа 1, удалить на этапе 2")]
-        //public DifficultyLevel CurrentDifficultyLevel
-        //    => GetModeData(_currentMode).GetDifficulty(_currentMode == GameMode.FreeMode ? _roundNumber - 1 : 0);
+        /// Секции создаются только в SavesYG.Initialize(); до него YG2.saves.RoundRatings == null.
+        public static bool AreSavesReady =>
+            YG2.saves != null &&
+            YG2.saves.GameMode != null &&
+            YG2.saves.Round != null &&
+            YG2.saves.RoundRatings != null;
 
         [Inject]
         private void Construct(IGameModeDataProvider dataProvider)
-        {
-            _dataProvider = dataProvider;
-        }
+            => _dataProvider = dataProvider;
 
         public void Initialize()
         {
@@ -43,6 +47,13 @@ namespace Assets.Source.Scripts.Player
 
         public void Reload()
         {
+            if (AreSavesReady == false)
+            {
+                Debug.LogWarning("[PlayerProgress] Reload: сейвы не инициализированы (SavesYG.Initialize).");
+
+                return;
+            }
+
             _currentMode = YG2.saves.GameMode.HasSavedMode
                 ? YG2.saves.GameMode.Load()
                 : GameMode.Tutorial;
@@ -53,9 +64,20 @@ namespace Assets.Source.Scripts.Player
 
         public void SaveSelectedMode(GameMode mode)
         {
+            if (AreSavesReady == false)
+            {
+                Debug.LogWarning($"[PlayerProgress] Режим {mode} не сохранён: сейвы не инициализированы.");
+
+                return;
+            }
+
             YG2.saves.GameMode.Save(mode);
             Reload();
         }
+
+        /// Имеет ли режим оценку вообще: обучение и endless — нет.
+        public bool IsModeRated(GameMode mode)
+            => _dataProvider.Get(mode).IsRated;
 
         public bool IsModeAvailable(GameMode mode)
         {
@@ -89,15 +111,25 @@ namespace Assets.Source.Scripts.Player
                 return;
 
             Guard.InRange(roundNumber, 1, data.RoundsCount, nameof(roundNumber));
+
+            if (AreSavesReady == false)
+            {
+                Debug.LogWarning($"[PlayerProgress] Раунд {mode}/{roundNumber} не сохранён: сейвы не инициализированы.");
+
+                return;
+            }
+
             YG2.saves.RoundRatings.Save(mode, roundNumber, rating, keepBest);
         }
 
         public RoundRating GetRoundRating(GameMode mode, int roundNumber)
-            => YG2.saves.RoundRatings.Get(mode, roundNumber);
+            => AreSavesReady
+                ? YG2.saves.RoundRatings.Get(mode, roundNumber)
+                : RoundRating.NotCompleted;
 
         public int GetCompletedRoundsCount(GameMode mode)
         {
-            if (_dataProvider.Get(mode).IsRated == false)
+            if (IsModeRated(mode) == false)
                 return 0;
 
             int total = GetTotalRoundsCount(mode);
@@ -112,37 +144,59 @@ namespace Assets.Source.Scripts.Player
             return count;
         }
 
+        /// Только для разблокировки следующих режимов: требует 100% прохождения.
         public bool IsModeCompleted(GameMode mode)
         {
             int total = GetTotalRoundsCount(mode);
 
-            return _dataProvider.Get(mode).IsRated
+            return IsModeRated(mode)
                 && total > 0
                 && GetCompletedRoundsCount(mode) == total;
         }
 
+        /// Оценка режима для главного меню: Bad = 1★, Medium = 2★, Good = 3★.
+        /// Не пройден ни один раунд — оценки нет. Непройденные раунды считаются как Bad.
         public bool TryGetModeRating(GameMode mode, out RoundRating rating)
         {
             rating = RoundRating.NotCompleted;
+            GameModeData data = _dataProvider.Get(mode);
 
-            if (IsModeCompleted(mode) == false)
+            // Обучение и endless (FreeMode) не оцениваются.
+            if (data.IsRated == false)
                 return false;
 
-            int total = GetTotalRoundsCount(mode);
-            int sum = 0;
+            int total = data.RoundsCount;
+
+            if (total <= 0)
+                return false;
+
+            int completed = 0;
+            int starsSum = 0;
 
             for (int roundNumber = 1; roundNumber <= total; roundNumber++)
             {
-                sum += (int)GetRoundRating(mode, roundNumber);
+                RoundRating roundRating = GetRoundRating(mode, roundNumber);
+
+                if (roundRating == RoundRating.NotCompleted)
+                {
+                    starsSum += BadRoundStars;
+                    continue;
+                }
+
+                completed++;
+                starsSum += (int)roundRating;
             }
 
-            int rounded = (int)Math.Round((double)sum / total, MidpointRounding.AwayFromZero);
-            rating = (RoundRating)Mathf.Clamp(rounded, (int)RoundRating.Bad, (int)RoundRating.Good);
+            if (completed == 0)
+                return false;
+
+            int average = (int)Math.Round((double)starsSum / total, MidpointRounding.AwayFromZero);
+            rating = (RoundRating)Mathf.Clamp(average, MinModeStars, MaxModeStars);
 
             return true;
         }
 
-        /// <summary>Только endless продолжает из сейва, остальные начинаются с первого раунда.</summary>
+        /// Только endless продолжает из сейва, остальные начинаются с первого раунда.
         private static int ResolveRoundNumber(GameModeData data)
         {
             return data.IsEndless

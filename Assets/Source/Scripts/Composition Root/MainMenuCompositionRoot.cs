@@ -17,6 +17,11 @@ namespace Assets.Source.Scripts.Composition_Root
         [SerializeField] private MainMenuPanelsPresenter _modePanelsPresenter;
         [SerializeField] private RoundProgressDisplay _roundProgressDisplay;
 
+#if UNITY_EDITOR
+        [Header("Debug")]
+        [SerializeField] private bool _seedDebugRatings;
+#endif
+
         [Inject] private PlayerProgress _playerProgress;
         [Inject] private IGameModeDataProvider _gameModeDataProvider;
 
@@ -34,14 +39,12 @@ namespace Assets.Source.Scripts.Composition_Root
         protected override void InitializeSceneDependencies()
         {
 #if UNITY_EDITOR
-            // Полное имя: в билде namespace DebugTools не существует, обычный using сломал бы сборку
-            Assets.Source.Scripts.DebugTools.DebugSavesSeeder.SeedRatingsForAllRounds(_gameModeDataProvider);
+            if (_seedDebugRatings)
+            {
+                // Полное имя: в билде namespace DebugTools не существует.
+                Assets.Source.Scripts.DebugTools.DebugSavesSeeder.SeedScenario(_gameModeDataProvider);
+            }
 #endif
-            // Меню каждый раз перечитывает снимок из сейва (после игры он устаревает)
-
-            _playerProgress.Reload();
-            _modePanelsPresenter.Initialize();
-            _roundProgressDisplay.Initialize();
         }
 
         protected override IEnumerator InitializeFactoriesAsync()
@@ -49,6 +52,14 @@ namespace Assets.Source.Scripts.Composition_Root
             _storeItemFactory.Spawn();
 
             yield break;
+        }
+
+        protected override void OnPipelineCompleted()
+        {
+            // Меню перечитывает снимок сейва: после игры он устаревает.
+            _playerProgress.Reload();
+            _modePanelsPresenter.Initialize();
+            _roundProgressDisplay.Initialize();
         }
     }
 }

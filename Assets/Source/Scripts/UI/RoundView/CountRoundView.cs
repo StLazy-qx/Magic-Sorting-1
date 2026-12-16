@@ -12,7 +12,6 @@ namespace Assets.Source.Scripts.UI.RoundView
     {
         [SerializeField] private TMP_Text _mainText;
         [SerializeField] private TMP_Text _countText;
-        //[SerializeField] private TMP_Text _modeText;
         [SerializeField] private LevelCounter _levelCounter;
         [SerializeField] private BaseGameHandler _gameHandler;
 
@@ -30,7 +29,6 @@ namespace Assets.Source.Scripts.UI.RoundView
         {
             Guard.NotNull(_mainText, nameof(_mainText));
             Guard.NotNull(_countText, nameof(_countText));
-            //Guard.NotNull(_modeText, nameof(_modeText));
             Guard.NotNull(_levelCounter, nameof(_levelCounter));
             Guard.NotNull(_gameHandler, nameof(_gameHandler));
             Guard.NotNull(_playerProgress, nameof(_playerProgress));
@@ -70,19 +68,8 @@ namespace Assets.Source.Scripts.UI.RoundView
 
         private void Refresh()
         {
-            //_modeText.text = GetModeTitle(_playerProgress.CurrentMode);
             _countText.text = _levelCounter.RoundNumber.ToString();
         }
-
-        //private static string GetModeTitle(GameMode mode) => mode switch
-        //{
-        //    GameMode.Tutorial => "Tutorial",
-        //    GameMode.Easy => "Easy",
-        //    GameMode.Medium => "Medium",
-        //    GameMode.Hard => "Hard",
-        //    GameMode.FreeMode => "Free Mode",
-        //    _ => string.Empty
-        //};
 
         private void FadeText(TMP_Text text)
         {
@@ -94,14 +81,10 @@ namespace Assets.Source.Scripts.UI.RoundView
             text.DOKill();
 
             text.alpha = InitialAlpha;
+
             text.DOFade(TargetAlpha, FadeDuration)
                 .SetDelay(FadeDelay)
                 .SetEase(Ease.OutQuad);
-        }
-
-        private void OnRoundNumberChanged()
-        {
-            _countText.text = _levelCounter.RoundNumber.ToString();
         }
     }
 }

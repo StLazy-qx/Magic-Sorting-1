@@ -13,18 +13,19 @@
     false,
     false
   ],
-  "idSave": 448,
-  "MainPoints": 4920,
+  "idSave": 484,
+  "MainPoints": 2410,
   "ActualRoundNumber": 1,
   "SavedGameMode": 0,
   "MasterVolume": 0.0682953745,
   "AmbientVolume": 0.5,
   "EffectVolume": 0.5,
-  "EquippedItem": "22222",
+  "EquippedItem": "33333",
   "SavedLanguage": "ru",
   "PurchasedItemIdentifiers": [
     "11111",
-    "22222"
+    "22222",
+    "33333"
   ],
   "RoundRatingEntries": [
     {
@@ -35,22 +36,22 @@
     {
       "GameMode": 1,
       "RoundIndex": 2,
-      "Rating": 1
+      "Rating": 3
     },
     {
       "GameMode": 1,
       "RoundIndex": 3,
-      "Rating": 1
+      "Rating": 3
     },
     {
       "GameMode": 1,
       "RoundIndex": 4,
-      "Rating": 2
+      "Rating": 3
     },
     {
       "GameMode": 1,
       "RoundIndex": 5,
-      "Rating": 1
+      "Rating": 3
     },
     {
       "GameMode": 1,
@@ -60,31 +61,26 @@
     {
       "GameMode": 2,
       "RoundIndex": 1,
-      "Rating": 2
+      "Rating": 3
     },
     {
       "GameMode": 2,
       "RoundIndex": 2,
-      "Rating": 2
-    },
-    {
-      "GameMode": 1,
-      "RoundIndex": 0,
-      "Rating": 2
+      "Rating": 3
     }
   ],
   "GameMode": {
     "HasSavedMode": false
   },
   "Score": {
-    "Points": 4920
+    "Points": 2410
   },
   "Round": {
     "ActualRoundNumber": 1
   },
   "AudioSettings": {},
   "Inventory": {
-    "EquippedItemIdentifier": "22222"
+    "EquippedItemIdentifier": "33333"
   },
   "Language": {
     "Saved": "ru",
@@ -93,16 +89,15 @@
   "RoundRatings": {
     "Ratings": {
       "(Easy, 1)": 3,
-      "(Easy, 2)": 1,
-      "(Easy, 3)": 1,
-      "(Easy, 4)": 2,
-      "(Easy, 5)": 1,
+      "(Easy, 2)": 3,
+      "(Easy, 3)": 3,
+      "(Easy, 4)": 3,
+      "(Easy, 5)": 3,
       "(Easy, 6)": 3,
-      "(Medium, 1)": 2,
-      "(Medium, 2)": 2,
-      "(Easy, 0)": 2
+      "(Medium, 1)": 3,
+      "(Medium, 2)": 3
     }
   },
-  "Points": 4920,
-  "EquippedItemIdentifier": "22222"
+  "Points": 2410,
+  "EquippedItemIdentifier": "33333"
 }

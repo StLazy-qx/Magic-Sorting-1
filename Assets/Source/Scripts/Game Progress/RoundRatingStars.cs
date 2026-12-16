@@ -4,11 +4,12 @@ using UnityEngine;
 
 namespace Assets.Source.Scripts.Game_Progress
 {
-    public static class RoundRatingStars
+    public sealed class RoundRatingStars
     {
+        public const int MinCount = 1;
+        public const int MaxCount = 3;
 
-        //переделать не статик
-        public static int GetCount(RoundRating rating)
+        public int GetCount(RoundRating rating)
         {
             return rating switch
             {
@@ -19,8 +20,11 @@ namespace Assets.Source.Scripts.Game_Progress
             };
         }
 
-        public static void Apply(IReadOnlyList<Behaviour> stars, RoundRating rating)
+        public void Apply(IReadOnlyList<Behaviour> stars, RoundRating rating)
         {
+            if (stars == null)
+                return;
+
             int count = GetCount(rating);
 
             for (int i = 0; i < stars.Count; i++)

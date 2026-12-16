@@ -5,6 +5,7 @@ using Assets.Source.Scripts.SceneManagement;
 using Assets.Source.Scripts.UI.Buttons;
 using Assets.Source.Scripts.UI.Buttons.Main_Mode_Panel;
 using Assets.Source.Scripts.UI.GameModeView;
+using System;
 using UnityEngine;
 using Zenject;
 
@@ -23,8 +24,10 @@ namespace Assets.Source.Scripts.Game_Progress
         private SceneLoader _sceneLoader;
         private PlayerProgress _playerProgress;
         private GameModePanel[] _gameModePanels;
+        private Action[] _modeClickHandlers;
         private int _currentModeIndex;
         private bool _isStarted;
+        private bool _pendingInitialize;
 
         private GameModePanel CurrentPanel => _gameModePanels[_currentModeIndex];
 
@@ -34,21 +37,28 @@ namespace Assets.Source.Scripts.Game_Progress
             Guard.NotNull(_buttonLeftNavigation, nameof(_buttonLeftNavigation));
             Guard.NotNull(_buttonRightNavigation, nameof(_buttonRightNavigation));
             Guard.NotNull(_playButton, nameof(_playButton));
+            Guard.NotNull(_ratingView, nameof(_ratingView));
 
             _gameModePanels = new GameModePanel[_gameModeButtons.Length];
+            _modeClickHandlers = new Action[_gameModeButtons.Length];
 
             for (int i = 0; i < _gameModeButtons.Length; i++)
             {
-                _gameModePanels[i] = _gameModeButtons[i].GetComponent<GameModePanel>();
+                GameModePanel panel = _gameModeButtons[i].GetComponent<GameModePanel>();
+                Guard.NotNull(panel, $"GameModePanel отсутствует на кнопке {_gameModeButtons[i].name}");
+
+                _gameModePanels[i] = panel;
+
                 int index = i;
-                _gameModeButtons[i].Clicked += () => OnModeButtonClicked(index);
+                _modeClickHandlers[i] = () => OnModeButtonClicked(index);
+                _gameModeButtons[i].Clicked += _modeClickHandlers[i];
             }
 
             _buttonLeftNavigation.Clicked += OnChangeLeftView;
             _buttonRightNavigation.Clicked += OnChangeRightView;
-            _currentModeIndex = DefaultIndexMode;
 
-            UpdateView();
+            _currentModeIndex = DefaultIndexMode;
+            UpdatePanelsVisibility();
         }
 
         private void Start()
@@ -56,12 +66,23 @@ namespace Assets.Source.Scripts.Game_Progress
             _isStarted = true;
 
             SelectSavedModePanel();
-            RefreshModeAvailability();
-            UpdateView();
+            RefreshAll();
+
+            if (_pendingInitialize)
+            {
+                _pendingInitialize = false;
+                Initialize();
+            }
         }
 
         private void OnDestroy()
         {
+            for (int i = 0; i < _gameModeButtons.Length; i++)
+            {
+                if (_gameModeButtons[i] != null)
+                    _gameModeButtons[i].Clicked -= _modeClickHandlers[i];
+            }
+
             if (_buttonLeftNavigation != null)
                 _buttonLeftNavigation.Clicked -= OnChangeLeftView;
 
@@ -76,31 +97,30 @@ namespace Assets.Source.Scripts.Game_Progress
             _playerProgress = playerProgress;
         }
 
+        /// Вызывается из CompositionRoot после Reload(). Может прийти раньше Start — не теряем.
         public void Initialize()
         {
             if (_isStarted == false)
-                return;
+            {
+                _pendingInitialize = true;
 
+                return;
+            }
+
+            SelectSavedModePanel();
+            RefreshAll();
+        }
+
+        private void RefreshAll()
+        {
             RefreshModeAvailability();
-            UpdatePlayButton();
-            UpdateRatingView();
+            UpdateView();
         }
 
         private void RefreshModeAvailability()
         {
             foreach (GameModePanel panel in _gameModePanels)
                 panel.SetAvailable(_playerProgress.IsModeAvailable(panel.Mode));
-        }
-
-        private void UpdateRatingView()
-        {
-            if (_ratingView == null || _isStarted == false)
-                return;
-
-            if (_playerProgress.TryGetModeRating(CurrentPanel.Mode, out RoundRating rating))
-                _ratingView.Show(rating);
-            else
-                _ratingView.Hide();
         }
 
         private void SelectSavedModePanel()
@@ -120,12 +140,39 @@ namespace Assets.Source.Scripts.Game_Progress
             _currentModeIndex = DefaultIndexMode;
         }
 
-        private void UpdatePlayButton()
+        private void UpdateView()
         {
-            if (_isStarted == false)
-                return;
+            UpdatePanelsVisibility();
+            UpdatePlayButton();
+            UpdateRatingView();
+        }
 
-            _playButton.SetInteractable(_playerProgress.IsModeAvailable(CurrentPanel.Mode));
+        private void UpdatePanelsVisibility()
+        {
+            for (int i = 0; i < _gameModeButtons.Length; i++)
+                _gameModeButtons[i].gameObject.SetActive(i == _currentModeIndex);
+        }
+
+        private void UpdatePlayButton()
+            => _playButton.SetInteractable(_playerProgress.IsModeAvailable(CurrentPanel.Mode));
+
+        private void UpdateRatingView()
+        {
+            GameMode mode = CurrentPanel.Mode;
+
+            // Обучение (Tutorial) и endless (FreeMode) оценки не имеют:
+            // блок рейтинга прячем целиком и расчёт не запускаем.
+            if (_playerProgress.IsModeRated(mode) == false)
+            {
+                _ratingView.Hide();
+
+                return;
+            }
+
+            if (_playerProgress.TryGetModeRating(mode, out RoundRating rating))
+                _ratingView.Show(rating);
+            else
+                _ratingView.Hide();
         }
 
         private void OnModeButtonClicked(int index)
@@ -157,15 +204,6 @@ namespace Assets.Source.Scripts.Game_Progress
                 _currentModeIndex = 0;
 
             UpdateView();
-        }
-
-        private void UpdateView()
-        {
-            for (int i = 0; i < _gameModeButtons.Length; i++)
-                _gameModeButtons[i].gameObject.SetActive(i == _currentModeIndex);
-
-            UpdatePlayButton();
-            UpdateRatingView();
         }
     }
 }

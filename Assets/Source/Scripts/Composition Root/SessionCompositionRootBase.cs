@@ -7,7 +7,6 @@ using Assets.Source.Scripts.GameBehaviour;
 using Assets.Source.Scripts.InteractiveObjects;
 using Assets.Source.Scripts.MagicCells;
 using Assets.Source.Scripts.Player;
-using Assets.Source.Scripts.UI.Color_Mix_View;
 using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
@@ -23,13 +22,11 @@ namespace Assets.Source.Scripts.Composition_Root
         [SerializeField] private LevelCounter _levelCounter;
         [SerializeField] private RoundSequenceTracker _roundTracker;
         [SerializeField] private BaseGameHandler _gameHandler;
-
         [Header("Color mixing")]
         [SerializeField] private MagicMixer _magicMixer;
         [SerializeField] private MagicCellRouter _magicCellRouter;
         [SerializeField] private ClickModeSwitcher _clickModeSwitcher;
         [SerializeField] private ColorColumnDistributor _columnDistributor;
-        [SerializeField] private ColorMixView _colorMixView;
 
         private PlayerProgress _playerProgress;
         private bool _isMixingSubscribed;
@@ -76,8 +73,7 @@ namespace Assets.Source.Scripts.Composition_Root
                 (_magicMixer, nameof(_magicMixer)),
                 (_magicCellRouter, nameof(_magicCellRouter)),
                 (_clickModeSwitcher, nameof(_clickModeSwitcher)),
-                (_columnDistributor, nameof(_columnDistributor)),
-                (_colorMixView, nameof(_colorMixView)));
+                (_columnDistributor, nameof(_columnDistributor)));
 
             ValidateSessionDependencies();
         }
@@ -96,7 +92,7 @@ namespace Assets.Source.Scripts.Composition_Root
             _magicMixer.Initialize(
                 ColorContext.Recipes,
                 ColorContext.Converter);
-            _columnDistributor.SetColorMixView(_colorMixView);
+            //_columnDistributor.SetColorMixView(_colorMixView);
             InitializeSessionSync();
         }
 

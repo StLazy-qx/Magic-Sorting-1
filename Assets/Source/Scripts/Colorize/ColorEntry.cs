@@ -8,6 +8,8 @@ namespace Assets.Source.Scripts.Colorize
         private readonly Color _mainColor;
         private int _beginCountColor;
 
+        public int Count => _beginCountColor;
+
         public ColorEntry(Color mainColor, int count)
         {
             Guard.Positive(count, nameof(count));

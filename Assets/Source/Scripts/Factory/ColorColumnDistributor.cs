@@ -15,7 +15,8 @@ namespace Assets.Source.Scripts.Factory
 
         [SerializeField] private MagicColumnPool _columnPool;
         [SerializeField] private EntryListColorPool _colorPool;
-        [SerializeField] private MageDescribingColorsPanels _mageDescribingColors;
+        [SerializeField] private MageDescribingColorsPanels _mageDescribingColorsDesctop;
+        [SerializeField] private MageDescribingColorsPanels _mageDescribingColorsMobile;
         
         private bool _isGuaranteedSplit;
         private ColorSplitter _splitter;
@@ -70,11 +71,13 @@ namespace Assets.Source.Scripts.Factory
                     break;
 
                 Color color = entry.ConsumeColor();
+                int freeSlots = CountFreeSlots(columns);
+                int placementsLeft = Math.Min(_colorPool.RemainingCount + 1, freeSlots);
 
                 if (_splitter.TrySplit(
                     color,
                     column.FreeSlots,
-                    CountFreeSlots(columns),
+                    placementsLeft,
                     out Color first,
                     out Color second))
                 {
@@ -86,13 +89,11 @@ namespace Assets.Source.Scripts.Factory
                 }
             }
 
-            Debug.Log($"Distribute: splitter #{_splitter.GetHashCode()}, целей {_splitter.TargetColors.Count}, " +
-          $"colorMixView {(_colorMixView != null ? "есть" : "NULL")}");
-
             if (_colorMixView != null)
                 _colorMixView.Apply(_splitter.TargetColors);
 
-            _mageDescribingColors.Play();
+            _mageDescribingColorsDesctop.Play();
+            _mageDescribingColorsMobile.Play();
         }
 
         private static int CountFreeSlots(IReadOnlyList<MagicColumn> columns)

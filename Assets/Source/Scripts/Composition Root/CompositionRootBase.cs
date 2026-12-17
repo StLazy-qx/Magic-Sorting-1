@@ -48,6 +48,7 @@ namespace Assets.Source.Scripts.Composition_Root
             Guard.NotNull(PlatformAdapter, nameof(PlatformAdapter));
 
             SceneLanguageSetter = new LanguageSetter();
+
             PlatformAdapter.Initialize(SceneLanguageSetter);
         }
 

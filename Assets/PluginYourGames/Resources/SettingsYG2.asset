@@ -407,7 +407,7 @@ MonoBehaviour:
     initDelaySimulation: 0
     buildNumber: 62
   Simulation:
-    device: 0
+    device: 1
     language: ru
     enableInterAdv: 1
     advIntervalSimulation: 60

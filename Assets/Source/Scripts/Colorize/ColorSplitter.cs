@@ -48,7 +48,7 @@ namespace Assets.Source.Scripts.Colorize
         public bool TrySplit(
             Color color,
             int columnFreeSlots,
-            int totalFreeSlots,
+            int remainingEntries,
             out Color first,
             out Color second)
         {
@@ -56,10 +56,6 @@ namespace Assets.Source.Scripts.Colorize
             second = default;
 
             if (_remainingSplits <= 0 || columnFreeSlots < CellsPerSplit)
-                return false;
-
-            if (_isGuaranteed == false
-                && Random.value >= GetSplitChance(totalFreeSlots))
                 return false;
 
             IColorStrategy strategy = _converter.TransformColorToStrategy(color);
@@ -74,6 +70,10 @@ namespace Assets.Source.Scripts.Colorize
                 || _roundColors.Contains(pair.Second) == false)
                 return false;
 
+            if (_isGuaranteed == false
+                && Random.value >= GetSplitChance(remainingEntries))
+                return false;
+
             first = _converter.TransformStrategyToColor(pair.First);
             second = _converter.TransformStrategyToColor(pair.Second);
             Color result = _converter.TransformStrategyToColor(strategy);
@@ -86,14 +86,12 @@ namespace Assets.Source.Scripts.Colorize
             return true;
         }
 
-        private float GetSplitChance(int totalFreeSlots)
+        private float GetSplitChance(int remainingEntries)
         {
-            float placementsLeft = totalFreeSlots - _remainingSplits;
-
-            if (placementsLeft <= 0f)
+            if (remainingEntries <= 0)
                 return 1f;
 
-            return Mathf.Clamp01(_remainingSplits / placementsLeft);
+            return Mathf.Clamp01((float)_remainingSplits / remainingEntries);
         }
     }
 }

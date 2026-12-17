@@ -19,7 +19,9 @@ namespace Assets.Source.Scripts.UI.Tutorial
 
         private void Awake()
         {
-            if (_firstPanel == null || _secondPanel == null || _firstIconMage == null || _secondIconMage == null)
+            if (_firstPanel == null
+                || _secondPanel == null
+                || _firstIconMage == null)
             {
                 enabled = false;
 
@@ -58,13 +60,12 @@ namespace Assets.Source.Scripts.UI.Tutorial
                 return;
 
             _secondPanel.Close();
-            _secondIconMage.gameObject.SetActive(false);
+            SetIconActive(_secondIconMage, false);
 
             _firstPanelGroup.alpha = 1f;
+            SetIconActive(_firstIconMage, true);
 
-            SetAlpha(_firstIconMage, 1f);
             _firstPanel.Open();
-            _firstIconMage.gameObject.SetActive(true);
             _sequence.Restart();
         }
 
@@ -74,20 +75,29 @@ namespace Assets.Source.Scripts.UI.Tutorial
                 return;
 
             _sequence.Pause();
-
             _firstPanel.Close();
             _secondPanel.Close();
-            _firstIconMage.gameObject.SetActive(false);
-            _secondIconMage.gameObject.SetActive(false);
+            SetIconActive(_firstIconMage, false);
+            SetIconActive(_secondIconMage, false);
         }
 
         private void SwitchToSecondPanel()
         {
             _firstPanel.Close();
-            _firstIconMage.gameObject.SetActive(false);
-            SetAlpha(_secondIconMage, 1f);
+            SetIconActive(_firstIconMage, false);
             _secondPanel.Open();
-            _secondIconMage.gameObject.SetActive(true);
+            SetIconActive(_secondIconMage, true);
+        }
+
+        private static void SetIconActive(Image icon, bool isActive)
+        {
+            if (icon == null)
+                return;
+
+            if (isActive)
+                SetAlpha(icon, 1f);
+
+            icon.gameObject.SetActive(isActive);
         }
 
         private static void SetAlpha(Image image, float alpha)

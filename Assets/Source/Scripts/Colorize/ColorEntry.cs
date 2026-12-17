@@ -8,8 +8,6 @@ namespace Assets.Source.Scripts.Colorize
         private readonly Color _mainColor;
         private int _beginCountColor;
 
-        public int Count => _beginCountColor;
-
         public ColorEntry(Color mainColor, int count)
         {
             Guard.Positive(count, nameof(count));
@@ -17,6 +15,8 @@ namespace Assets.Source.Scripts.Colorize
             _mainColor = mainColor;
             _beginCountColor = count;
         }
+
+        public int Count => _beginCountColor;
 
         public Color ConsumeColor()
         {
@@ -28,7 +28,7 @@ namespace Assets.Source.Scripts.Colorize
             return _mainColor;
         }
 
-        public bool IsEmpty() 
-            => _beginCountColor == 0;
+        public bool IsEmpty()
+            => _beginCountColor <= 0;
     }
 }

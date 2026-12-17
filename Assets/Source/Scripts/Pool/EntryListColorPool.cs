@@ -9,7 +9,8 @@ namespace Assets.Source.Scripts.Pool
         private readonly List<ColorEntry> _beginingPoolColors = new List<ColorEntry>();
         private readonly List<ColorEntry> _remainingPoolColors = new List<ColorEntry>();
 
-        public int RemainingCount => SumCount(_remainingPoolColors) + SumCount(_beginingPoolColors);
+        public int RemainingCount
+            => SumCount(_remainingPoolColors) + SumCount(_beginingPoolColors);
 
         public void AddBeginingColors(ColorEntry color)
         {
@@ -35,6 +36,12 @@ namespace Assets.Source.Scripts.Pool
                 return entry;
 
             return GetFromList(_beginingPoolColors);
+        }
+
+        public void Clear()
+        {
+            _beginingPoolColors.Clear();
+            _remainingPoolColors.Clear();
         }
 
         private static int SumCount(List<ColorEntry> pool)
@@ -64,12 +71,6 @@ namespace Assets.Source.Scripts.Pool
             }
 
             return null;
-        }
-
-        public void Clear()
-        {
-            _beginingPoolColors.Clear();
-            _remainingPoolColors.Clear();
         }
     }
 }

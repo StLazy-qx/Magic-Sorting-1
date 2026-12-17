@@ -17,7 +17,7 @@ namespace Assets.Source.Scripts.Factory
         [SerializeField] private EntryListColorPool _colorPool;
         [SerializeField] private MageDescribingColorsPanels _mageDescribingColorsDesctop;
         [SerializeField] private MageDescribingColorsPanels _mageDescribingColorsMobile;
-        
+
         private bool _isGuaranteedSplit;
         private ColorSplitter _splitter;
         private ColorMixView _colorMixView;
@@ -34,14 +34,16 @@ namespace Assets.Source.Scripts.Factory
             ColorRecipes colorRecipes,
             ColorConverter colorConverter,
             IEnumerable<IColorStrategy> roundColors,
-            int countMixColors)
+            int countMixColors,
+            int minTargets = 1)
         {
             _splitter = new ColorSplitter(
                 colorRecipes,
                 colorConverter,
                 roundColors,
                 countMixColors,
-                _isGuaranteedSplit);
+                _isGuaranteedSplit,
+                minTargets);
         }
 
         public void SetGuaranteedSplit(bool isGuaranteed)
@@ -71,6 +73,7 @@ namespace Assets.Source.Scripts.Factory
                     break;
 
                 Color color = entry.ConsumeColor();
+
                 int freeSlots = CountFreeSlots(columns);
                 int placementsLeft = Math.Min(_colorPool.RemainingCount + 1, freeSlots);
 
@@ -89,11 +92,26 @@ namespace Assets.Source.Scripts.Factory
                 }
             }
 
+            if (_splitter.HasTarget == false)
+            {
+                Debug.LogError(
+                    "No mix targets after Distribute: no suitable colors in pool " +
+                    "or no column with 2 free slots.", this);
+            }
+
             if (_colorMixView != null)
                 _colorMixView.Apply(_splitter.TargetColors);
 
-            _mageDescribingColorsDesctop.Play();
-            _mageDescribingColorsMobile.Play();
+            PlayMagePanels();
+        }
+
+        private void PlayMagePanels()
+        {
+            if (_mageDescribingColorsDesctop != null)
+                _mageDescribingColorsDesctop.Play();
+
+            if (_mageDescribingColorsMobile != null)
+                _mageDescribingColorsMobile.Play();
         }
 
         private static int CountFreeSlots(IReadOnlyList<MagicColumn> columns)

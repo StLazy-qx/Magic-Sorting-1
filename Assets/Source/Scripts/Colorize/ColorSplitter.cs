@@ -15,6 +15,7 @@ namespace Assets.Source.Scripts.Colorize
         private readonly List<Color> _targetColors = new();
         private readonly List<ColorPair> _targetPairs = new();
         private readonly bool _isGuaranteed;
+        private readonly int _minTargets;
 
         private int _remainingSplits;
 
@@ -23,7 +24,8 @@ namespace Assets.Source.Scripts.Colorize
             ColorConverter converter,
             IEnumerable<IColorStrategy> roundColors,
             int splitsCount,
-            bool isGuaranteed = false)
+            bool isGuaranteed = false,
+            int minTargets = 1)
         {
             if (recipes == null)
                 throw new ArgumentNullException(nameof(recipes));
@@ -33,12 +35,15 @@ namespace Assets.Source.Scripts.Colorize
                 throw new ArgumentNullException(nameof(roundColors));
             if (splitsCount < 0)
                 throw new ArgumentOutOfRangeException(nameof(splitsCount));
+            if (minTargets < 0)
+                throw new ArgumentOutOfRangeException(nameof(minTargets));
 
             _recipes = recipes;
             _converter = converter;
             _roundColors = new HashSet<IColorStrategy>(roundColors);
             _remainingSplits = splitsCount;
             _isGuaranteed = isGuaranteed;
+            _minTargets = Math.Min(minTargets, splitsCount);
         }
 
         public bool HasTarget => _targetColors.Count > 0;
@@ -70,7 +75,10 @@ namespace Assets.Source.Scripts.Colorize
                 || _roundColors.Contains(pair.Second) == false)
                 return false;
 
-            if (_isGuaranteed == false
+            bool mustSplit = _targetColors.Count < _minTargets;
+
+            if (mustSplit == false
+                && _isGuaranteed == false
                 && Random.value >= GetSplitChance(remainingEntries))
                 return false;
 

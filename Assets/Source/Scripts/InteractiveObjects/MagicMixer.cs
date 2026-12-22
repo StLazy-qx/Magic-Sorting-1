@@ -3,6 +3,7 @@ using Assets.Source.Scripts.Colorize;
 using Assets.Source.Scripts.Extensions;
 using Assets.Source.Scripts.Factory;
 using Assets.Source.Scripts.MagicCells;
+using Assets.Source.Scripts.Color_Mixing_Mechanics;
 using System;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ namespace Assets.Source.Scripts.InteractiveObjects
         [SerializeField] private MagicCellsFactory _magicCellsFactory;
         [SerializeField] private MagicCellRouter _cellRouter;
         [SerializeField] private ClickModeSwitcher _clickModeSwitcher;
+        [SerializeField] private VesselMixer _vesselMixer;
 
         private MixerState _state;
         private MixerCellStorage _storage;
@@ -88,6 +90,7 @@ namespace Assets.Source.Scripts.InteractiveObjects
             _state?.Reset();
             _storage?.ClearAll();
             _deliveryHandler?.Detach();
+            _vesselMixer.SetClickable(true);
         }
 
         private void AcceptFirstCell(MagicCell cell)
@@ -110,6 +113,7 @@ namespace Assets.Source.Scripts.InteractiveObjects
             MagicCell mixedCell = _storage.CreateMixedCell(firstCell, resultColor);
 
             _storage.DestroyFirstCell();
+            _vesselMixer.SetClickable(false);
             _deliveryHandler.Attach(mixedCell);
             CellMixed?.Invoke(mixedCell);
             ColorsMixed?.Invoke(resultColor);
@@ -125,6 +129,7 @@ namespace Assets.Source.Scripts.InteractiveObjects
             _deliveryHandler.Detach();
             _storage.ReleaseMixedCell();
             _state.Reset();
+            _vesselMixer.SetClickable(true);
             MixedColorDelivered?.Invoke(deliveredColor);
         }
 
@@ -135,6 +140,7 @@ namespace Assets.Source.Scripts.InteractiveObjects
             Guard.NotNull(_magicCellsFactory, nameof(_magicCellsFactory));
             Guard.NotNull(_cellRouter, nameof(_cellRouter));
             Guard.NotNull(_clickModeSwitcher, nameof(_clickModeSwitcher));
+            Guard.NotNull(_vesselMixer, nameof(_vesselMixer));
         }
     }
 }

@@ -119,7 +119,9 @@ namespace Assets.Source.Scripts.Vessels
         {
             _tracker.RegisterEffectStarted();
             _wallet.AddPoints(info.Points);
+
             _roundScore += info.Points;
+
             StartCoroutine(PerformEffect(info));
         }
 

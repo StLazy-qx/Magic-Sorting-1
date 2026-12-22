@@ -41,7 +41,7 @@ namespace Assets.Source.Scripts.GameBehaviour
             _currentTutorialPanel = panel;
         }
 
-        public void ShowEndRoundPanel() 
+        public void ShowEndRoundPanel()
             => PauseAndOpen(_currentPanel);
 
         public void ShowTutorialPanel() 
@@ -53,7 +53,6 @@ namespace Assets.Source.Scripts.GameBehaviour
         private void PauseAndOpen(Panel panel)
         {
             Guard.NotNull(panel, nameof(panel));
-
             _handler.PauseGame();
             panel.Open();
         }

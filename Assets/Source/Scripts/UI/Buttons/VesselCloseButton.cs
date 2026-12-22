@@ -30,6 +30,16 @@ namespace Assets.Source.Scripts.UI.Buttons
             _button.onClick.AddListener(OnButtonClick);
         }
 
+        private void OnDisable()
+        {
+            _button.onClick.RemoveListener(OnButtonClick);
+        }
+
+        private void OnDestroy()
+        {
+            _animator?.Dispose();
+        }
+
         public void Show(Vessel vessel)
         {
             _currentVessel = vessel;
@@ -44,14 +54,10 @@ namespace Assets.Source.Scripts.UI.Buttons
 
         private void OnButtonClick()
         {
+            Debug.Log("Click");
+
             Clicked?.Invoke();
             Hide();
         }
-
-        //private void OnDestroy()
-        //{
-        //    _button.onClick.RemoveListener(OnButtonClick);
-        //    _animator?.Dispose();
-        //}
     }
 }

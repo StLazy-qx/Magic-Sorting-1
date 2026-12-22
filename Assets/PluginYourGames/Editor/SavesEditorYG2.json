@@ -13,14 +13,14 @@
     false,
     false
   ],
-  "idSave": 637,
-  "MainPoints": 2870,
+  "idSave": 736,
+  "MainPoints": 9470,
   "ActualRoundNumber": 1,
-  "SavedGameMode": 2,
+  "SavedGameMode": 1,
   "MasterVolume": 0.0682953745,
   "AmbientVolume": 0.5,
   "EffectVolume": 0.5,
-  "EquippedItem": "33333",
+  "EquippedItem": "22222",
   "SavedLanguage": "ru",
   "PurchasedItemIdentifiers": [
     "11111",
@@ -73,14 +73,14 @@
     "HasSavedMode": true
   },
   "Score": {
-    "Points": 2870
+    "Points": 9470
   },
   "Round": {
     "ActualRoundNumber": 1
   },
   "AudioSettings": {},
   "Inventory": {
-    "EquippedItemIdentifier": "33333"
+    "EquippedItemIdentifier": "22222"
   },
   "Language": {
     "Saved": "ru",
@@ -98,6 +98,6 @@
       "(Medium, 2)": 3
     }
   },
-  "Points": 2870,
-  "EquippedItemIdentifier": "33333"
+  "Points": 9470,
+  "EquippedItemIdentifier": "22222"
 }

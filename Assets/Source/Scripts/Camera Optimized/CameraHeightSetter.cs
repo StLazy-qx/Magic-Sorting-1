@@ -1,6 +1,5 @@
 using Assets.Source.Scripts.Camera_Optimized;
 using Assets.Source.Scripts.Extensions;
-using System;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -10,15 +9,12 @@ public class CameraHeightSetter : MonoBehaviour
     [SerializeField] private Transform _target;
     [SerializeField] private Camera _mainCamera;
     [SerializeField] private float _maxAngle = 72f;
-
     [Header("Radius Scale")]
     [SerializeField] private float _minRadiusMultiplier = 1f;
     [SerializeField] private float _maxRadiusMultiplier = 2f;
 
     private bool _isInitialized;
     private CameraOrbitPose _pose;
-
-    public event Action PoseChanged;
 
     private void Awake()
     {
@@ -34,6 +30,7 @@ public class CameraHeightSetter : MonoBehaviour
         }
 
         _pose = new CameraOrbitPose(_target, _mainCamera);
+
         _pose.CaptureCurrentAsInitial();
 
         _isInitialized = true;
@@ -58,6 +55,7 @@ public class CameraHeightSetter : MonoBehaviour
         if (_widthWatcher == null)
             return;
 
+        _widthWatcher.ThresholdReached += OnWidthChanged;
         _widthWatcher.WidthChanged += OnWidthChanged;
         _widthWatcher.ThresholdExited += OnThresholdExited;
     }
@@ -67,6 +65,7 @@ public class CameraHeightSetter : MonoBehaviour
         if (_widthWatcher == null)
             return;
 
+        _widthWatcher.ThresholdReached -= OnWidthChanged;
         _widthWatcher.WidthChanged -= OnWidthChanged;
         _widthWatcher.ThresholdExited -= OnThresholdExited;
     }
@@ -75,7 +74,7 @@ public class CameraHeightSetter : MonoBehaviour
     {
         if (_widthWatcher == null || _widthWatcher.IsActive == false)
         {
-            RestoreInitialPose();
+            _pose.RestoreInitial();
 
             return;
         }
@@ -88,12 +87,14 @@ public class CameraHeightSetter : MonoBehaviour
         if (_isInitialized == false)
             return;
 
-        Guard.InRange(normalizedWidth, 0f, 1f, nameof(normalizedWidth));
+        Guard.InRange(
+            normalizedWidth,
+            0f,
+            1f,
+            nameof(normalizedWidth));
 
         _pose.ApplyForNormalizedWidth(
             normalizedWidth, _maxAngle, _minRadiusMultiplier, _maxRadiusMultiplier);
-
-        PoseChanged?.Invoke();
     }
 
     private void OnThresholdExited()
@@ -101,14 +102,7 @@ public class CameraHeightSetter : MonoBehaviour
         if (_isInitialized == false)
             return;
 
-        RestoreInitialPose();
-    }
-
-    private void RestoreInitialPose()
-    {
         _pose.RestoreInitial();
-
-        PoseChanged?.Invoke();
     }
 
     private void ValidateSettings()

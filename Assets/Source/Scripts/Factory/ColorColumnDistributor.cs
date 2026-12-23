@@ -99,6 +99,8 @@ namespace Assets.Source.Scripts.Factory
                     "or no column with 2 free slots.", this);
             }
 
+            Debug.Log($"Должен добавить цвета {_colorMixView != null}");
+
             if (_colorMixView != null)
                 _colorMixView.Apply(_splitter.TargetColors);
 

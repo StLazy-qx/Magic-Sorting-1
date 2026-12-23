@@ -1,4 +1,3 @@
-using Assets.Source.Scripts.SceneManagement;
 using UnityEngine;
 
 namespace Assets.Source.Scripts.EntryPoint

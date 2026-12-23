@@ -3,6 +3,7 @@ using Assets.Source.Scripts.ActionsHandlers;
 using Assets.Source.Scripts.GameBehaviour;
 using Assets.Source.Scripts.Vessels;
 using Assets.Source.Scripts.UI.GameModeView;
+using Assets.Source.Scripts.UI.Color_Mix_View;
 using Assets.Source.Scripts.UI.Buttons;
 using Assets.Source.Scripts.MagicCells;
 using Assets.Source.Scripts.Factory;
@@ -27,6 +28,9 @@ namespace Assets.Source.Scripts.EntryPoint
         [SerializeField] private IconRewardedAdvertisement _rewardedIconMobile;
         [SerializeField] private ReverseButtonView _reverseButtonViewDesktop;
         [SerializeField] private ReverseButtonView _reverseButtonViewMobile;
+        [SerializeField] private ColorColumnDistributor _colorColumnDistributor;
+        [SerializeField] private ColorMixView _colorMixViewDesktop;
+        [SerializeField] private ColorMixView _colorMixViewMobile;
         [Header("Game Objects")]
         [SerializeField] private MagicCell _magicCellDesktop;
         [SerializeField] private MagicCell _magicCellMobile;
@@ -42,6 +46,7 @@ namespace Assets.Source.Scripts.EntryPoint
             _mobileObjectsPosition.Initialize();
             _vesselRoundController.SetTutorialEndRoundPanel(_finalMatchPanelMobile);
             _finalGameSession.SetTutorialPanel(_finishTutorialPanelMobile);
+            _colorColumnDistributor.SetColorMixView(_colorMixViewMobile);
             _clickModeSwitcher.SetModeButtons(_reverseButtonViewMobile);
         }
 
@@ -51,6 +56,7 @@ namespace Assets.Source.Scripts.EntryPoint
             _desktopObjectsPosition.Initialize();
             _vesselRoundController.SetTutorialEndRoundPanel(_finalMatchPanelDesktop);
             _finalGameSession.SetTutorialPanel(_finishTutorialPanelDesktop);
+            _colorColumnDistributor.SetColorMixView(_colorMixViewDesktop);
             _clickModeSwitcher.SetModeButtons(_reverseButtonViewDesktop);
         }
 
@@ -76,6 +82,15 @@ namespace Assets.Source.Scripts.EntryPoint
 
             if (_vesselRoundController == null)
                 throw new ArgumentNullException(nameof(_vesselRoundController));
+
+            if (_colorColumnDistributor == null)
+                throw new ArgumentNullException(nameof(_colorColumnDistributor));
+
+            if (_colorMixViewMobile == null)
+                throw new ArgumentNullException(nameof(_colorMixViewMobile));
+
+            if (_colorMixViewDesktop == null)
+                throw new ArgumentNullException(nameof(_colorMixViewDesktop));
 
             if (_finalGameSession == null)
                 throw new ArgumentNullException(nameof(_finalGameSession));

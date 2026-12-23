@@ -47,6 +47,8 @@ namespace Assets.Source.Scripts.UI.Color_Mix_View
 
                 SetSlotVisible(_colorImages[i], hasColor);
 
+                Debug.Log($"Должен показать иконку цвета {_colorImages[i]}");
+
                 if (hasColor)
                 {
                     _colorImages[i].color = colors[i];

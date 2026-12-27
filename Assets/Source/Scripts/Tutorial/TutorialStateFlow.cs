@@ -30,6 +30,7 @@ namespace Assets.Source.Scripts.Tutorial
         private CancellationTokenSource _startCts;
         private TutorialState _currentState;
         private TutorialState _startState;
+        private TutorialState _mixerClickedState;
         private TutorialState _finishState;
 
         private ColorPair _pair;
@@ -54,7 +55,7 @@ namespace Assets.Source.Scripts.Tutorial
             _currentState?.Exit();
         }
 
-        public void StartTutorial()
+        public void StartTutorial(bool isMixerClicked = false)
         {
             if (_isRunning)
                 return;
@@ -65,7 +66,9 @@ namespace Assets.Source.Scripts.Tutorial
             _startCts = CancellationTokenSource.CreateLinkedTokenSource(
                 this.GetCancellationTokenOnDestroy());
 
-            StartTutorialNextFrameAsync(_startCts.Token).Forget();
+            TutorialState firstState = isMixerClicked ? _mixerClickedState : _startState;
+
+            StartTutorialNextFrameAsync(firstState, _startCts.Token).Forget();
         }
 
         public void CompleteTutorial()
@@ -137,7 +140,9 @@ namespace Assets.Source.Scripts.Tutorial
                 _isSecondCollected = true;
         }
 
-        private async UniTaskVoid StartTutorialNextFrameAsync(CancellationToken token)
+        private async UniTaskVoid StartTutorialNextFrameAsync(
+            TutorialState firstState,
+            CancellationToken token)
         {
             await UniTask.Yield(PlayerLoopTiming.Update, token);
 
@@ -150,7 +155,7 @@ namespace Assets.Source.Scripts.Tutorial
                 return;
             }
 
-            ChangeState(_startState);
+            ChangeState(firstState);
         }
 
         private void CancelPendingStart()
@@ -176,6 +181,8 @@ namespace Assets.Source.Scripts.Tutorial
                 this, _pointer, _vesselMixer, highlightColumn2);
             var highlightColumn1 = new HighlightColumnState(
                 this, _pointer, highlightMixer2);
+
+            _mixerClickedState = highlightColumn1;
 
             _startState = new HighlightMixerState(
                 this, _pointer, _vesselMixer, highlightColumn1);

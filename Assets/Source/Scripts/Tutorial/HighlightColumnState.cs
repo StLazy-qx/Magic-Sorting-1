@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using Assets.Source.Scripts.Color_Mixing_Mechanics;
 using Assets.Source.Scripts.MagicCells;
 using Assets.Source.Scripts.UI.Tutorial;
 using Cysharp.Threading.Tasks;
@@ -9,29 +10,31 @@ namespace Assets.Source.Scripts.Tutorial
     public class HighlightColumnState : TutorialState
     {
         private const int StableFramesRequired = 3;
-        private const int WarningAfterFrames = 300;
 
         private readonly TutorialPointer _pointer;
+        private readonly VesselMixer _vesselMixer;
         private readonly TutorialState _nextState;
 
         private CancellationTokenSource _cts;
         private MagicCell _targetCell;
-        private Action _onCellClicked;
+        private bool _isMixerBlocked;
 
         public HighlightColumnState(
             TutorialStateFlow context,
             TutorialPointer pointer,
+            VesselMixer vesselMixer,
             TutorialState nextState)
             : base(context)
         {
             _pointer = pointer;
+            _vesselMixer = vesselMixer;
             _nextState = nextState;
         }
 
         public override void Enter()
         {
             _cts = new CancellationTokenSource();
-            WaitTargetAndHighlightAsync(_cts.Token).Forget();
+            TrackTargetAsync(_cts.Token).Forget();
         }
 
         public override void Exit()
@@ -40,48 +43,84 @@ namespace Assets.Source.Scripts.Tutorial
             _cts?.Dispose();
             _cts = null;
 
-            if (_pointer != null)
-                _pointer.Hide();
-
-            if (_targetCell != null && _onCellClicked != null)
-                _targetCell.Interacted -= _onCellClicked;
-
-            _targetCell = null;
-            _onCellClicked = null;
+            ReleaseTarget();
+            UnblockMixer();
         }
 
-        private async UniTaskVoid WaitTargetAndHighlightAsync(CancellationToken token)
+        private async UniTaskVoid TrackTargetAsync(CancellationToken token)
         {
             MagicCell lastCell = null;
             int stableFrames = 0;
-            int waitedFrames = 0;
-            bool isWarned = false;
 
-            while (stableFrames < StableFramesRequired)
+            // Следим за целью всё время, пока активно состояние
+            while (token.IsCancellationRequested == false)
             {
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
-                waitedFrames++;
 
                 Context.TryGetNextTargetCell(out MagicCell cell);
 
-                if (cell != null && cell == lastCell)
-                    stableFrames++;
-                else
+                if (cell == null)
+                {
+                    ReleaseTarget();
+                    BlockMixer();
+                    lastCell = null;
                     stableFrames = 0;
 
+                    continue;
+                }
+
+                stableFrames = cell == lastCell ? stableFrames + 1 : 0;
                 lastCell = cell;
 
-                if (isWarned == false && waitedFrames >= WarningAfterFrames)
-                {
-                    isWarned = true;
-                }
+                if (cell == _targetCell)
+                    continue;
+
+                // Прежняя цель больше не подходит
+                ReleaseTarget();
+
+                if (stableFrames >= StableFramesRequired)
+                    HighlightTarget(cell);
             }
+        }
 
-            Context.TryGetNextTargetCell(out _targetCell);
+        private void HighlightTarget(MagicCell cell)
+        {
+            UnblockMixer();
+
+            _targetCell = cell;
+            _targetCell.Interacted += OnCellClicked;
             _pointer.Show(_targetCell.transform);
+        }
 
-            _onCellClicked = OnCellClicked;
-            _targetCell.Interacted += _onCellClicked;
+        private void ReleaseTarget()
+        {
+            if (_targetCell != null)
+                _targetCell.Interacted -= OnCellClicked;
+
+            _targetCell = null;
+
+            if (_pointer != null)
+                _pointer.Hide();
+        }
+
+        private void BlockMixer()
+        {
+            if (_isMixerBlocked)
+                return;
+
+            _isMixerBlocked = true;
+            _vesselMixer.SetClickable(false);
+        }
+
+        private void UnblockMixer()
+        {
+            if (_isMixerBlocked == false)
+                return;
+
+            _isMixerBlocked = false;
+
+            if (_vesselMixer != null)
+                _vesselMixer.SetClickable(true);
         }
 
         private void OnCellClicked()

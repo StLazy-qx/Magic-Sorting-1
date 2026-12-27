@@ -176,11 +176,11 @@ namespace Assets.Source.Scripts.Tutorial
             var waitDelivery = new WaitMixedCellDeliveryState(
                 this, _pointer, magicMixer, _finishState);
             var highlightColumn2 = new HighlightColumnState(
-                this, _pointer, waitDelivery);
+                this, _pointer, _vesselMixer, waitDelivery);
             var highlightMixer2 = new HighlightMixerState(
                 this, _pointer, _vesselMixer, highlightColumn2);
             var highlightColumn1 = new HighlightColumnState(
-                this, _pointer, highlightMixer2);
+                this, _pointer, _vesselMixer, highlightMixer2);
 
             _mixerClickedState = highlightColumn1;
 

@@ -44,7 +44,7 @@ namespace Assets.Source.Scripts.EntryPoint
         {
             _magicCellsFactory.SetCellPrefab(_magicCellMobile);
             _mobileObjectsPosition.Initialize();
-            _vesselRoundController.SetTutorialEndRoundPanel(_finalMatchPanelMobile);
+            _vesselRoundController.SetFinalPanels(_finalMatchPanelMobile, _finishTutorialPanelMobile);
             _finalGameSession.SetTutorialPanel(_finishTutorialPanelMobile);
             _colorColumnDistributor.SetColorMixView(_colorMixViewMobile);
             _clickModeSwitcher.SetModeButtons(_reverseButtonViewMobile);
@@ -54,7 +54,7 @@ namespace Assets.Source.Scripts.EntryPoint
         {
             _magicCellsFactory.SetCellPrefab(_magicCellDesktop);
             _desktopObjectsPosition.Initialize();
-            _vesselRoundController.SetTutorialEndRoundPanel(_finalMatchPanelDesktop);
+            _vesselRoundController.SetFinalPanels(_finalMatchPanelDesktop, _finishTutorialPanelDesktop);
             _finalGameSession.SetTutorialPanel(_finishTutorialPanelDesktop);
             _colorColumnDistributor.SetColorMixView(_colorMixViewDesktop);
             _clickModeSwitcher.SetModeButtons(_reverseButtonViewDesktop);

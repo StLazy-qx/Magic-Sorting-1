@@ -89,10 +89,7 @@ namespace Assets.Source.Scripts.Composition_Root
             _gameHandler.SetColorContext(
                 ColorContext.Recipes,
                 ColorContext.Converter);
-            _magicMixer.Initialize(
-                ColorContext.Recipes,
-                ColorContext.Converter);
-            //_columnDistributor.SetColorMixView(_colorMixView);
+            _magicMixer.Initialize(ColorContext);
             InitializeSessionSync();
         }
 

@@ -22,6 +22,25 @@ namespace Assets.Source.Scripts.Colorize
                 { catalog.Grey,     (catalog.Black,   catalog.White) },
                 { catalog.Cyan,     (catalog.Green,   catalog.Blue) },
                 { catalog.Lavender, (catalog.Purple,  catalog.White) },
+                                // --- Новые цвета ---
+                { catalog.Brown,      (catalog.Orange,   catalog.Black) },
+                { catalog.Lime,       (catalog.Green,    catalog.Yellow) },
+                { catalog.Gold,       (catalog.Orange,   catalog.Yellow) },
+                { catalog.Turquoise,  (catalog.Cyan,     catalog.Green) },
+                { catalog.Violet,     (catalog.Magenta,  catalog.Blue) },
+                { catalog.Indigo,     (catalog.Blue,     catalog.Purple) },
+                { catalog.Plum,       (catalog.Purple,   catalog.Magenta) },
+                { catalog.Rose,       (catalog.Pink,     catalog.Magenta) },
+                { catalog.Salmon,     (catalog.Pink,     catalog.Orange) },
+                { catalog.Khaki,      (catalog.Yellow,   catalog.Grey) },
+                { catalog.Beige,      (catalog.Brown,    catalog.White) },
+                { catalog.Mustard,    (catalog.Brown,    catalog.Yellow) },
+                { catalog.Chocolate,  (catalog.Brown,    catalog.Red) },
+                { catalog.Burgundy,   (catalog.Maroon,   catalog.Purple) },
+                { catalog.Emerald,    (catalog.Green,    catalog.Teal) },
+                { catalog.Lilac,      (catalog.Lavender, catalog.Pink) },
+                { catalog.Amber,      (catalog.Gold,     catalog.Orange) },
+                { catalog.Steel,      (catalog.Grey,     catalog.SkyBlue) },
             };
 
             foreach (var recipe in _colorMixtures)

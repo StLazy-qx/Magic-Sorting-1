@@ -38,16 +38,13 @@ namespace Assets.Source.Scripts.InteractiveObjects
                 _deliveryHandler.Delivered -= OnMixedCellDelivered;
         }
 
-        public void Initialize(
-            ColorRecipes colorRecipes,
-            ColorConverter colorConverter)
+        public void Initialize(ColorContext colorContext)
         {
-            Guard.NotNull(colorRecipes, nameof(colorRecipes));
-            Guard.NotNull(colorConverter, nameof(colorConverter));
+            Guard.NotNull(colorContext, nameof(colorContext));
 
             ValidateObjects();
 
-            _state = new MixerState(colorRecipes, colorConverter);
+            _state = new MixerState(colorContext.MixResolver, colorContext.Converter);
             _storage = new MixerCellStorage(_firstStoragePoint, _mixedCellPoint);
             _deliveryHandler = new CellClickDeliveryHandler(
                 _cellRouter,
@@ -59,6 +56,28 @@ namespace Assets.Source.Scripts.InteractiveObjects
 
             IsInitialized = true;
         }
+
+        //public void Initialize(
+        //    ColorRecipes colorRecipes,
+        //    ColorConverter colorConverter)
+        //{
+        //    Guard.NotNull(colorRecipes, nameof(colorRecipes));
+        //    Guard.NotNull(colorConverter, nameof(colorConverter));
+
+        //    ValidateObjects();
+
+        //    _state = new MixerState(colorRecipes, colorConverter);
+        //    _storage = new MixerCellStorage(_firstStoragePoint, _mixedCellPoint);
+        //    _deliveryHandler = new CellClickDeliveryHandler(
+        //        _cellRouter,
+        //        _clickModeSwitcher,
+        //        allowMixerDelivery: false);
+        //    _deliveryHandler.Delivered += OnMixedCellDelivered;
+
+        //    Reset();
+
+        //    IsInitialized = true;
+        //}
 
         public bool CanAcceptCellColor(Color color)
         {

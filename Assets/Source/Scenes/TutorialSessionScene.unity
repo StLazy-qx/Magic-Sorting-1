@@ -71058,6 +71058,7 @@ MonoBehaviour:
   _gameHandler: {fileID: 392530556}
   _tutorialStateFlow: {fileID: 112331924}
   _magicCellRouter: {fileID: 654057276}
+  _vesselMixer: {fileID: 1850938332}
   _reverseButton: {fileID: 1828248176}
   _colorMixPanelCloseButton: {fileID: 58927005}
   _panels:
@@ -238931,10 +238932,10 @@ Transform:
   m_Children:
   - {fileID: 923747163}
   - {fileID: 569123142}
+  - {fileID: 987192685}
   - {fileID: 1845276653}
   - {fileID: 1139587300}
   - {fileID: 845990819}
-  - {fileID: 987192685}
   - {fileID: 1999467321}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -932283,6 +932284,7 @@ MonoBehaviour:
   _gameHandler: {fileID: 392530556}
   _tutorialStateFlow: {fileID: 0}
   _magicCellRouter: {fileID: 654057276}
+  _vesselMixer: {fileID: 0}
   _reverseButton: {fileID: 503799561}
   _colorMixPanelCloseButton: {fileID: 0}
   _panels:

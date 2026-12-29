@@ -71171,7 +71171,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 0.17254902, g: 0.17254902, b: 0.17254902, a: 0.9882353}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -151431,7 +151431,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &235467499
 RectTransform:
   m_ObjectHideFlags: 0
@@ -290786,22 +290786,19 @@ MonoBehaviour:
       de: 
       hi: 
   text: 
-  ru: "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u0443\u044E
-    \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u0441\u0432\u0435\u0440\u0445\u0443
-    \u2014 \n\u043E\u043D\u0430 \u0441\u0430\u043C\u0430 \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u0441\u044F
-    \u0432 \u0441\u043E\u0441\u0443\u0434 \u0442\u0430\u043A\u043E\u0433\u043E \u0436\u0435
-    \u0446\u0432\u0435\u0442\u0430, \u0435\u0441\u043B\u0438 \u0442\u0430\u043A\u043E\u0439
-    \u0441\u0435\u0439\u0447\u0430\u0441 \u0435\u0441\u0442\u044C \u043D\u0430 \u0441\u0442\u043E\u043B\u0435.\r\n\u041A\u043E\u0433\u0434\u0430
-    \u0441\u043E\u0441\u0443\u0434 \u0437\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u0441\u044F,
-    \u043E\u043D \u0438\u0441\u0447\u0435\u0437\u043D\u0435\u0442, \u0430 \u043D\u0430
-    \u0435\u0433\u043E \u043C\u0435\u0441\u0442\u0435 \u043C\u043E\u0436\u0435\u0442
-    \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F \u043D\u043E\u0432\u044B\u0439.\r"
-  en: "Tap the magic particle at the top \u2014\r\nit will go by itself into a vessel
-    of the same color, if there is one on the table right now.\r\nWhen a vessel fills
-    up, it disappears, and a new one may appear in its place."
-  tr: "Yukar\u0131daki sihirli par\xE7ac\u0131\u011Fa dokun \u2014\r\nmasada ayn\u0131
-    renkte bir kap varsa, kendili\u011Finden o kaba gider.\r\nKap doldu\u011Funda
-    kaybolur ve yerine yeni bir tane gelebilir."
+  ru: "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u0447\u0430\u0441\u0442\u0438\u0446\u0443
+    \u2014 \u043E\u043D\u0430 \u043F\u043E\u043B\u0435\u0442\u0438\u0442 \u0432 \u0441\u043E\u0441\u0443\u0434
+    \u0441\u0432\u043E\u0435\u0433\u043E \u0446\u0432\u0435\u0442\u0430.\r\n\u041F\u043E\u043B\u043D\u044B\u0439
+    \u0441\u043E\u0441\u0443\u0434 \u0438\u0441\u0447\u0435\u0437\u043D\u0435\u0442,
+    \u043D\u0430 \u0435\u0433\u043E \u043C\u0435\u0441\u0442\u0435 \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F
+    \u043D\u043E\u0432\u044B\u0439."
+  en: 'Click on a particle, and it will fly into the container of its own color.
+
+    Once
+    a container is full, it will disappear, and a new one will appear in its place.'
+  tr: "Bir par\xE7ac\u0131\u011Fa t\u0131klay\u0131n; par\xE7ac\u0131k kendi rengindeki
+    bir kaba u\xE7acakt\u0131r.\r\nKap\u0131n i\xE7indeki doluluk kaybolacak ve yerine
+    yeni bir kap belirecektir."
   az: 
   be: 
   he: 
@@ -290854,16 +290851,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u0443\u044E
-    \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u0441\u0432\u0435\u0440\u0445\u0443
-    \u2014 \n\u043E\u043D\u0430 \u0441\u0430\u043C\u0430 \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u0441\u044F
-    \u0432 \u0441\u043E\u0441\u0443\u0434 \u0442\u0430\u043A\u043E\u0433\u043E \u0436\u0435
-    \u0446\u0432\u0435\u0442\u0430, \u0435\u0441\u043B\u0438 \u0442\u0430\u043A\u043E\u0439
-    \u0441\u0435\u0439\u0447\u0430\u0441 \u0435\u0441\u0442\u044C \u043D\u0430 \u0441\u0442\u043E\u043B\u0435.\r\n\u041A\u043E\u0433\u0434\u0430
-    \u0441\u043E\u0441\u0443\u0434 \u0437\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u0441\u044F,
-    \u043E\u043D \u0438\u0441\u0447\u0435\u0437\u043D\u0435\u0442, \u0430 \u043D\u0430
-    \u0435\u0433\u043E \u043C\u0435\u0441\u0442\u0435 \u043C\u043E\u0436\u0435\u0442
-    \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F \u043D\u043E\u0432\u044B\u0439.\r"
+  m_text: "\u041D\u0430\u0436\u043C\u0438 \u043D\u0430 \u0447\u0430\u0441\u0442\u0438\u0446\u0443
+    \u2014 \u043E\u043D\u0430 \u043F\u043E\u043B\u0435\u0442\u0438\u0442 \u0432 \u0441\u043E\u0441\u0443\u0434
+    \u0441\u0432\u043E\u0435\u0433\u043E \u0446\u0432\u0435\u0442\u0430.\r\n\u041F\u043E\u043B\u043D\u044B\u0439
+    \u0441\u043E\u0441\u0443\u0434 \u0438\u0441\u0447\u0435\u0437\u043D\u0435\u0442,
+    \u043D\u0430 \u0435\u0433\u043E \u043C\u0435\u0441\u0442\u0435 \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F
+    \u043D\u043E\u0432\u044B\u0439."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
   m_sharedMaterial: {fileID: -8239524603538573936, guid: cb03c5f63525c81409a849e08e2beed2,
@@ -316469,108 +316462,6 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
---- !u!1 &565900205
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 565900206}
-  - component: {fileID: 565900209}
-  - component: {fileID: 565900208}
-  - component: {fileID: 565900210}
-  - component: {fileID: 565900207}
-  m_Layer: 5
-  m_Name: Panel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &565900206
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 565900205}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1441780791}
-  m_Father: {fileID: 670545572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 288.2993, y: 239.6256}
-  m_Pivot: {x: 1, y: 1}
---- !u!225 &565900207
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 565900205}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
---- !u!114 &565900208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 565900205}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &565900209
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 565900205}
-  m_CullTransparentMesh: 1
---- !u!114 &565900210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 565900205}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4a4a8a501098b84dbd946df229bc8da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &566280652
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -322322,7 +322213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -363385,7 +363276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58b1791ae9f0fb94b9874250f135db31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _firstPanel: {fileID: 565900210}
+  _firstPanel: {fileID: 1497234063}
   _secondPanel: {fileID: 1997885442}
   _firstIconMage: {fileID: 2051046575}
   _secondIconMage: {fileID: 272911377}
@@ -363405,7 +363296,7 @@ RectTransform:
   m_Children:
   - {fileID: 2051046572}
   - {fileID: 272911380}
-  - {fileID: 565900206}
+  - {fileID: 1497234061}
   - {fileID: 1997885439}
   m_Father: {fileID: 2052286816}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -404236,12 +404127,14 @@ MonoBehaviour:
     \u0441\u043E\u0441\u0443\u0434\u0430 \u0438 \u0441\u0442\u0443\u043B \u0437\u0430\u043D\u044F\u0442
     \u2014 \u043D\u0435 \u0431\u0435\u0434\u0430!\r\n\u042F \u0443\u043C\u0435\u044E
     \u043F\u0435\u0440\u0435\u0432\u043E\u0440\u0430\u0447\u0438\u0432\u0430\u0442\u044C
-    \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0441\u0442\u043E\u043B\u0431\u0446\u044B.\r\n\u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439,
-    \u0435\u0441\u043B\u0438 \u0437\u0430\u0441\u0442\u0440\u044F\u043B!"
-  en: "If there is no suitable vessel and the chair is occupied \u2014 no problem!\r\nI
-    can flip the magic columns.\r\nTry it if you're stuck!"
-  tr: "Uygun bir kap yoksa ve sandalye doluysa \u2014 sorun de\u011Fil!\r\nSihirli
-    s\xFCtunlar\u0131 \xE7evirebilirim.\r\nTak\u0131l\u0131rsan dene!"
+    \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0441\u0442\u043E\u043B\u0431\u0446\u044B.\r\n\u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439
+    \u0443\u043C\u0435\u043D\u0438\u0435, \u0435\u0441\u043B\u0438 \u0437\u0430\u0441\u0442\u0440\u044F\u043B!"
+  en: "If there\u2019s no suitable vessel around and the stool is already occupied
+    \u2014 no worries!\r\nI have the ability to flip magical pillars.\r\nTry using
+    this skill if you get stuck!"
+  tr: "Uygun bir kab\u0131n\u0131z yoksa ve sandalye doluysa, sorun de\u011Fil!\r\nSihirli
+    s\xFCtunlar\u0131 \xE7evirebilirim.\r\nS\u0131k\u0131\u015Ft\u0131\u011F\u0131n\u0131zda
+    bu yetene\u011Fi deneyin!"
   az: 
   be: 
   he: 
@@ -404298,8 +404191,8 @@ MonoBehaviour:
     \u0441\u043E\u0441\u0443\u0434\u0430 \u0438 \u0441\u0442\u0443\u043B \u0437\u0430\u043D\u044F\u0442
     \u2014 \u043D\u0435 \u0431\u0435\u0434\u0430!\r\n\u042F \u0443\u043C\u0435\u044E
     \u043F\u0435\u0440\u0435\u0432\u043E\u0440\u0430\u0447\u0438\u0432\u0430\u0442\u044C
-    \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0441\u0442\u043E\u043B\u0431\u0446\u044B.\r\n\u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439,
-    \u0435\u0441\u043B\u0438 \u0437\u0430\u0441\u0442\u0440\u044F\u043B!"
+    \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0441\u0442\u043E\u043B\u0431\u0446\u044B.\r\n\u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439
+    \u0443\u043C\u0435\u043D\u0438\u0435, \u0435\u0441\u043B\u0438 \u0437\u0430\u0441\u0442\u0440\u044F\u043B!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
   m_sharedMaterial: {fileID: -8239524603538573936, guid: cb03c5f63525c81409a849e08e2beed2,
@@ -482003,24 +481896,16 @@ MonoBehaviour:
       hi: 
   text: 
   ru: "\u041F\u0440\u0438\u0432\u0435\u0442! \n\u042F \u043D\u0430\u0447\u0438\u043D\u0430\u044E\u0449\u0438\u0439
-    \u043C\u0430\u0433. \u0422\u044B, \u043D\u0430\u0432\u0435\u0440\u043D\u043E\u0435,
-    \u0442\u043E\u0436\u0435.\r\n\u041F\u043E\u043A\u0430 \u0421\u0442\u0430\u0440\u0448\u0438\u0439
-    \u043C\u0430\u0433\u0438\u0441\u0442\u0440 \u043E\u0442\u0441\u0443\u0442\u0441\u043E\u0432\u0430\u043B,
-    \u0432\u0441\u0435 \u0432\u043E\u043B\u0448\u0435\u0431\u043D\u044B\u0435 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B
-    \u0432 \u043B\u0430\u0431\u043E\u0440\u0430\u0442\u043E\u0440\u0438\u0438 \u043F\u0435\u0440\u0435\u043F\u0443\u0442\u0430\u043B\u0438\u0441\u044C.\r\n\u041F\u043E\u043C\u043E\u0433\u0438
-    \u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0438\u0445 \u0432 \u0441\u043E\u0441\u0443\u0434\u044B. "
-  en: 'Hi!
-
-    I''m a novice mage. You probably are one too.
-
-    While the Senior
-    Magister was away, all the magical elements in the laboratory got mixed up.
-
-    Help
-    put them back into the vessels.'
-  tr: "Merhaba!\r\nBen acemi bir b\xFCy\xFCc\xFCy\xFCm. Sen de muhtemelen \xF6ylesin.\r\nK\u0131demli
-    B\xFCy\xFCc\xFC yokken laboratuvardaki t\xFCm sihirli elementler kar\u0131\u015Ft\u0131.\r\nOnlar\u0131
-    kaplara geri koymaya yard\u0131m et."
+    \u043C\u0430\u0433\n\u041F\u043E\u043A\u0430 \u0421\u0442\u0430\u0440\u0448\u0438\u0439
+    \u043C\u0430\u0433\u0438\u0441\u0442\u0440 \u043E\u0442\u0441\u0443\u0442\u0441\u043E\u0432\u0430\u043B
+    \u0432\u0441\u0435 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u043F\u0435\u0440\u0435\u043F\u0443\u0442\u0430\u043B\u0438\u0441\u044C.\r\n\u041F\u043E\u043C\u043E\u0433\u0438
+    \u043C\u043D\u0435 \u0440\u0430\u0437\u043B\u043E\u0436\u0438\u0442\u044C \u0438\u0445
+    \u043F\u043E \u0441\u043E\u0441\u0443\u0434\u0430\u043C."
+  en: "Hi!\r\nI\u2019m a beginner mage.\r\nWhile the Grand Magister was away, all
+    the elements got mixed up.\r\nHelp me sort them back into their containers."
+  tr: "Merhaba!\r\n\rBen acemi bir sihirbaz\u0131m.\r\nK\u0131demli \xDCstat yokken,
+    t\xFCm elementler birbirine kar\u0131\u015Ft\u0131.\r\nL\xFCtfen onlar\u0131
+    uygun kaplara ay\u0131rmama yard\u0131m edin."
   az: 
   be: 
   he: 
@@ -482074,12 +481959,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "\u041F\u0440\u0438\u0432\u0435\u0442! \n\u042F \u043D\u0430\u0447\u0438\u043D\u0430\u044E\u0449\u0438\u0439
-    \u043C\u0430\u0433. \u0422\u044B, \u043D\u0430\u0432\u0435\u0440\u043D\u043E\u0435,
-    \u0442\u043E\u0436\u0435.\r\n\u041F\u043E\u043A\u0430 \u0421\u0442\u0430\u0440\u0448\u0438\u0439
-    \u043C\u0430\u0433\u0438\u0441\u0442\u0440 \u043E\u0442\u0441\u0443\u0442\u0441\u043E\u0432\u0430\u043B,
-    \u0432\u0441\u0435 \u0432\u043E\u043B\u0448\u0435\u0431\u043D\u044B\u0435 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B
-    \u0432 \u043B\u0430\u0431\u043E\u0440\u0430\u0442\u043E\u0440\u0438\u0438 \u043F\u0435\u0440\u0435\u043F\u0443\u0442\u0430\u043B\u0438\u0441\u044C.\r\n\u041F\u043E\u043C\u043E\u0433\u0438
-    \u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0438\u0445 \u0432 \u0441\u043E\u0441\u0443\u0434\u044B. "
+    \u043C\u0430\u0433\n\u041F\u043E\u043A\u0430 \u0421\u0442\u0430\u0440\u0448\u0438\u0439
+    \u043C\u0430\u0433\u0438\u0441\u0442\u0440 \u043E\u0442\u0441\u0443\u0442\u0441\u043E\u0432\u0430\u043B
+    \u0432\u0441\u0435 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u043F\u0435\u0440\u0435\u043F\u0443\u0442\u0430\u043B\u0438\u0441\u044C.\r\n\u041F\u043E\u043C\u043E\u0433\u0438
+    \u043C\u043D\u0435 \u0440\u0430\u0437\u043B\u043E\u0436\u0438\u0442\u044C \u0438\u0445
+    \u043F\u043E \u0441\u043E\u0441\u0443\u0434\u0430\u043C."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
   m_sharedMaterial: {fileID: -8239524603538573936, guid: cb03c5f63525c81409a849e08e2beed2,
@@ -682764,23 +682648,17 @@ MonoBehaviour:
       de: 
       hi: 
   text: 
-  ru: "\u0415\u0441\u043B\u0438 \u0434\u043B\u044F \u0447\u0430\u0441\u0442\u0438\u0446\u044B
-    \u043D\u0435\u0442 \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0435\u0433\u043E
-    \u0441\u043E\u0441\u0443\u0434\u0430 \u2014 \u043D\u0435 \u0431\u0435\u0434\u0430!\r\n\u041D\u0430
-    \u0441\u0442\u0443\u043B \u043E\u0442\u043F\u0440\u0430\u0432\u044C \u043E\u0434\u043D\u0443
-    \u0432\u043E\u043B\u0448\u0435\u0431\u043D\u0443\u044E \u0441\u0443\u0449\u043D\u043E\u0441\u0442\u044C.\r\n\u041A\u0430\u043A
-    \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F
-    \u043D\u0443\u0436\u043D\u044B\u0439 \u0441\u043E\u0441\u0443\u0434, \u043E\u0442\u043F\u0440\u0430\u0432\u044C
-    \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u0441\u043E \u0441\u0442\u0443\u043B\u0430
-    \u0432 \u043D\u0435\u0433\u043E.\r\n\u041C\u0435\u0441\u0442\u043E \u043D\u0430
-    \u0441\u0442\u0443\u043B\u0435 \u0441\u043D\u043E\u0432\u0430 \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E!"
-  en: "If there is no suitable vessel for the particle \u2014 no problem!\r\nSend
-    one magical entity to the chair.\r\nAs soon as the needed vessel appears, send
-    the particle from the chair into it.\r\nThe spot on the chair is free again!"
-  tr: "Par\xE7ac\u0131k i\xE7in uygun bir kap yoksa \u2014 sorun de\u011Fil!\r\nBir
-    sihirli varl\u0131\u011F\u0131 sandalyeye g\xF6nder.\r\nGerekli kap g\xF6r\xFCn\xFCr
-    g\xF6r\xFCnmez, sandalyedeki par\xE7ac\u0131\u011F\u0131 ona g\xF6nder.\r\nSandalyedeki
-    yer yeniden bo\u015Fal\u0131r!"
+  ru: "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448\u044C \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044C
+    \u0441\u043E\u0441\u0443\u0434? \n\u0417\u0430\u043A\u0440\u043E\u0439 \u0435\u0433\u043E
+    \u0434\u043E\u0441\u0440\u043E\u0447\u043D\u043E: \u043D\u0430\u0436\u043C\u0438
+    \u043D\u0430 \u043A\u043D\u043E\u043F\u043A\u0443!\r\n\u0421\u043E\u0441\u0443\u0434
+    \u0438\u0441\u0447\u0435\u0437\u043D\u0435\u0442 \u0438 \u043D\u0430 \u0435\u0433\u043E
+    \u043C\u0435\u0441\u0442\u0435 \u043F\u043E\u044F\u0432\u0438\u0442\u044C\u0441\u044F
+    \u043D\u043E\u0432\u044B\u0439."
+  en: "Can\u2019t finish a vessel?\r\nClose it early\u2014just press the button!\r\nThe
+    vessel will disappear, and a new one will appear in its place."
+  tr: "Bir gemiyi tamamlayam\u0131yor musunuz?\r\n\r\nErken kapat\u0131n: d\xFC\u011Fmeye
+    bas\u0131n!\r\nGemi kaybolacak ve yerine yeni bir gemi belirecektir."
   az: 
   be: 
   he: 
@@ -682833,8 +682711,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0414\u041E\u0411\u0410\u0412\u0418\u0422\u042C \u0422\u0415\u041A\u0421\u0422
-    \u041A\u0410\u041A \u0417\u0410\u041A\u0420\u042B\u0422\u042C \u0421\u041E\u0421\u0423\u0414"
+  m_text: "\u041D\u0435 \u043C\u043E\u0436\u0435\u0448\u044C \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044C
+    \u0441\u043E\u0441\u0443\u0434? \n\u0417\u0430\u043A\u0440\u043E\u0439 \u0435\u0433\u043E
+    \u0434\u043E\u0441\u0440\u043E\u0447\u043D\u043E: \u043D\u0430\u0436\u043C\u0438
+    \u043D\u0430 \u043A\u043D\u043E\u043F\u043A\u0443!\r\n\u0421\u043E\u0441\u0443\u0434
+    \u0438\u0441\u0447\u0435\u0437\u043D\u0435\u0442 \u0438 \u043D\u0430 \u0435\u0433\u043E
+    \u043C\u0435\u0441\u0442\u0435 \u043F\u043E\u044F\u0432\u0438\u0442\u044C\u0441\u044F
+    \u043D\u043E\u0432\u044B\u0439."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
   m_sharedMaterial: {fileID: -8239524603538573936, guid: cb03c5f63525c81409a849e08e2beed2,
@@ -682862,12 +682745,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 45
+  m_fontSize: 55
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 45
+  m_fontSizeMax: 55
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -683052,7 +682935,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 120.316895, y: 0}
-  m_SizeDelta: {x: 1120.7711, y: 332.4442}
+  m_SizeDelta: {x: 1120.7711, y: 350}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1218918289
 MonoBehaviour:
@@ -683186,29 +683069,20 @@ MonoBehaviour:
       de: 
       hi: 
   text: 
-  ru: "\u0412\u044B\u0431\u0438\u0440\u0430\u0439 \u0446\u0432\u0435\u0442\u0430,
-    \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0439 \u0438\u0445 \u0432 \u0432\u043E\u043B\u0448\u0435\u0431\u043D\u044B\u0439
-    \u0441\u043E\u0441\u0443\u0434 \u0438 \u043D\u0430\u0431\u043B\u044E\u0434\u0430\u0439,
-    \u043A\u0430\u043A \u043F\u043E\u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F
-    \u043D\u0443\u0436\u043D\u044B\u0439 \u043E\u0442\u0442\u0435\u043D\u043E\u043A.\n\u041F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430:
-    \u0437\u0430\u0433\u043B\u044F\u0434\u044B\u0432\u0430\u0439 \u0432 \u0442\u0430\u0431\u043B\u0438\u0446\u0443
-    \u0441\u043C\u0435\u0448\u0438\u0432\u0430\u043D\u0438\u044F, \u0447\u0442\u043E\u0431\u044B
-    \u0443\u0437\u043D\u0430\u0442\u044C, \u043A\u0430\u043A\u0438\u0435 \u0446\u0432\u0435\u0442\u0430
-    \u043D\u0443\u0436\u043D\u043E \u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0438\u0442\u044C.\n\u0421\u043E\u0431\u0435\u0440\u0438
-    \u0446\u0432\u0435\u0442, \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0451\u043D\u043D\u044B\u0439
-    \u0432 \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u043C \u043A\u043E\u043B\u044C\u0446\u0435,
-    \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438 \u0443\u0440\u043E\u0432\u0435\u043D\u044C!"
-  en: 'Choose colors, add them to the magic vessel, and watch the desired shade appear.
-
-    Hint:
-    check the mixing chart to find out which colors you need to combine.
-
-    Create
-    the color shown in the magic ring and complete the level!'
-  tr: "Renkleri se\xE7, onlar\u0131 sihirli kaba ekle ve istedi\u011Fin tonun ortaya
-    \xE7\u0131k\u0131\u015F\u0131n\u0131 izle.\r\n\u0130pucu: Hangi renkleri birle\u015Ftirmen
-    gerekti\u011Fini \xF6\u011Frenmek i\xE7in kar\u0131\u015Ft\u0131rma tablosuna
-    g\xF6z at.\r\nSihirli halkada g\xF6sterilen rengi olu\u015Ftur ve seviyeyi tamamla!"
+  ru: "\u041D\u0443\u0436\u043D\u044B\u0439 \u043E\u0442\u0442\u0435\u043D\u043E\u043A
+    \u043F\u043E\u043A\u0430\u0437\u0430\u043D \u0432 \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u043C
+    \u043A\u043E\u043B\u044C\u0446\u0435.\r\n\u0421\u043C\u0435\u0448\u0438\u0432\u0430\u0439
+    \u0446\u0432\u0435\u0442\u0430 \u0432 \u0431\u043E\u043B\u044C\u0448\u043E\u043C
+    \u0441\u043E\u0441\u0443\u0434\u0435, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C
+    \u0435\u0433\u043E.\r\n\u0417\u0430\u0431\u044B\u043B \u0440\u0435\u0446\u0435\u043F\u0442
+    \u2014 \u0437\u0430\u0433\u043B\u044F\u043D\u0438 \u0432 \u0442\u0430\u0431\u043B\u0438\u0446\u0443
+    \u0441\u043C\u0435\u0448\u0438\u0432\u0430\u043D\u0438\u044F."
+  en: "The required shade is shown in the magic ring.\r\nMix colors in the large
+    vessel to obtain it.\r\nIf you\u2019ve forgotten the recipe, check the mixing
+    chart."
+  tr: "\u0130stenilen renk tonu sihirli halkada g\xF6sterilmi\u015Ftir.\r\n\r\n\u0130stenilen
+    rengi elde etmek i\xE7in renkleri b\xFCy\xFCk bir kapta kar\u0131\u015Ft\u0131r\u0131n.\r\n\r\nTarifi
+    mi unuttunuz? Kar\u0131\u015Ft\u0131rma tablosuna bak\u0131n."
   az: 
   be: 
   he: 
@@ -683261,18 +683135,14 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412\u044B\u0431\u0438\u0440\u0430\u0439 \u0446\u0432\u0435\u0442\u0430,
-    \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0439 \u0438\u0445 \u0432 \u0432\u043E\u043B\u0448\u0435\u0431\u043D\u044B\u0439
-    \u0441\u043E\u0441\u0443\u0434 \u0438 \u043D\u0430\u0431\u043B\u044E\u0434\u0430\u0439,
-    \u043A\u0430\u043A \u043F\u043E\u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F
-    \u043D\u0443\u0436\u043D\u044B\u0439 \u043E\u0442\u0442\u0435\u043D\u043E\u043A.\n\u041F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430:
-    \u0437\u0430\u0433\u043B\u044F\u0434\u044B\u0432\u0430\u0439 \u0432 \u0442\u0430\u0431\u043B\u0438\u0446\u0443
-    \u0441\u043C\u0435\u0448\u0438\u0432\u0430\u043D\u0438\u044F, \u0447\u0442\u043E\u0431\u044B
-    \u0443\u0437\u043D\u0430\u0442\u044C, \u043A\u0430\u043A\u0438\u0435 \u0446\u0432\u0435\u0442\u0430
-    \u043D\u0443\u0436\u043D\u043E \u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0438\u0442\u044C.\n\u0421\u043E\u0431\u0435\u0440\u0438
-    \u0446\u0432\u0435\u0442, \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0451\u043D\u043D\u044B\u0439
-    \u0432 \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u043C \u043A\u043E\u043B\u044C\u0446\u0435,
-    \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438 \u0443\u0440\u043E\u0432\u0435\u043D\u044C!"
+  m_text: "\u041D\u0443\u0436\u043D\u044B\u0439 \u043E\u0442\u0442\u0435\u043D\u043E\u043A
+    \u043F\u043E\u043A\u0430\u0437\u0430\u043D \u0432 \u043C\u0430\u0433\u0438\u0447\u0435\u0441\u043A\u043E\u043C
+    \u043A\u043E\u043B\u044C\u0446\u0435.\r\n\u0421\u043C\u0435\u0448\u0438\u0432\u0430\u0439
+    \u0446\u0432\u0435\u0442\u0430 \u0432 \u0431\u043E\u043B\u044C\u0448\u043E\u043C
+    \u0441\u043E\u0441\u0443\u0434\u0435, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C
+    \u0435\u0433\u043E.\r\n\u0417\u0430\u0431\u044B\u043B \u0440\u0435\u0446\u0435\u043F\u0442
+    \u2014 \u0437\u0430\u0433\u043B\u044F\u043D\u0438 \u0432 \u0442\u0430\u0431\u043B\u0438\u0446\u0443
+    \u0441\u043C\u0435\u0448\u0438\u0432\u0430\u043D\u0438\u044F."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
   m_sharedMaterial: {fileID: -8239524603538573936, guid: cb03c5f63525c81409a849e08e2beed2,
@@ -683300,7 +683170,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 43.25
+  m_fontSize: 45
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -703198,7 +703068,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1243782045
 RectTransform:
   m_ObjectHideFlags: 0
@@ -748669,23 +748539,18 @@ MonoBehaviour:
       de: 
       hi: 
   text: 
-  ru: "\u0415\u0441\u043B\u0438 \u0434\u043B\u044F \u0447\u0430\u0441\u0442\u0438\u0446\u044B
-    \u043D\u0435\u0442 \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0435\u0433\u043E
-    \u0441\u043E\u0441\u0443\u0434\u0430 \u2014 \u043D\u0435 \u0431\u0435\u0434\u0430!\r\n\u041D\u0430
-    \u0441\u0442\u0443\u043B \u043E\u0442\u043F\u0440\u0430\u0432\u044C \u043E\u0434\u043D\u0443
-    \u0432\u043E\u043B\u0448\u0435\u0431\u043D\u0443\u044E \u0441\u0443\u0449\u043D\u043E\u0441\u0442\u044C.\r\n\u041A\u0430\u043A
-    \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F
-    \u043D\u0443\u0436\u043D\u044B\u0439 \u0441\u043E\u0441\u0443\u0434, \u043E\u0442\u043F\u0440\u0430\u0432\u044C
-    \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u0441\u043E \u0441\u0442\u0443\u043B\u0430
-    \u0432 \u043D\u0435\u0433\u043E.\r\n\u041C\u0435\u0441\u0442\u043E \u043D\u0430
-    \u0441\u0442\u0443\u043B\u0435 \u0441\u043D\u043E\u0432\u0430 \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E!"
-  en: "If there is no suitable vessel for the particle \u2014 no problem!\r\nSend
-    one magical entity to the chair.\r\nAs soon as the needed vessel appears, send
-    the particle from the chair into it.\r\nThe spot on the chair is free again!"
-  tr: "Par\xE7ac\u0131k i\xE7in uygun bir kap yoksa \u2014 sorun de\u011Fil!\r\nBir
-    sihirli varl\u0131\u011F\u0131 sandalyeye g\xF6nder.\r\nGerekli kap g\xF6r\xFCn\xFCr
-    g\xF6r\xFCnmez, sandalyedeki par\xE7ac\u0131\u011F\u0131 ona g\xF6nder.\r\nSandalyedeki
-    yer yeniden bo\u015Fal\u0131r!"
+  ru: "\u041D\u0435\u0442 \u0441\u043E\u0441\u0443\u0434\u0430 \u043D\u0443\u0436\u043D\u043E\u0433\u043E
+    \u0446\u0432\u0435\u0442\u0430? \n\u041E\u0442\u043F\u0440\u0430\u0432\u044C
+    \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u043D\u0430 \u0441\u0442\u0443\u043B
+    \u2014 \u043E\u043D\u0430 \u043F\u043E\u0434\u043E\u0436\u0434\u0451\u0442.\r\n\u041F\u043E\u044F\u0432\u0438\u0442\u0441\u044F
+    \u043D\u0443\u0436\u043D\u044B\u0439 \u0441\u043E\u0441\u0443\u0434 \u2014 \n\u043D\u0430\u0436\u043C\u0438
+    \u043D\u0430 \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u0441\u043D\u043E\u0432\u0430."
+  en: "Don\u2019t have a container of the right color?\r\nPlace the particle on a
+    chair \u2014 it will wait there.\r\nOnce the right container appears,\r\ntap
+    the particle again."
+  tr: "\u0130stedi\u011Finiz renkte bir kap bulamad\u0131n\u0131z m\u0131?\r\n\r\nPar\xE7ac\u0131\u011F\u0131
+    sandalyeye g\xF6nderin, bekleyecektir.\r\n\r\n\u0130stenen kap g\xF6r\xFCnecektir;
+    par\xE7ac\u0131\u011Fa tekrar t\u0131klay\u0131n."
   az: 
   be: 
   he: 
@@ -748738,16 +748603,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0415\u0441\u043B\u0438 \u0434\u043B\u044F \u0447\u0430\u0441\u0442\u0438\u0446\u044B
-    \u043D\u0435\u0442 \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0435\u0433\u043E
-    \u0441\u043E\u0441\u0443\u0434\u0430 \u2014 \u043D\u0435 \u0431\u0435\u0434\u0430!\r\n\u041D\u0430
-    \u0441\u0442\u0443\u043B \u043E\u0442\u043F\u0440\u0430\u0432\u044C \u043E\u0434\u043D\u0443
-    \u0432\u043E\u043B\u0448\u0435\u0431\u043D\u0443\u044E \u0441\u0443\u0449\u043D\u043E\u0441\u0442\u044C.\r\n\u041A\u0430\u043A
-    \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F
-    \u043D\u0443\u0436\u043D\u044B\u0439 \u0441\u043E\u0441\u0443\u0434, \u043E\u0442\u043F\u0440\u0430\u0432\u044C
-    \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u0441\u043E \u0441\u0442\u0443\u043B\u0430
-    \u0432 \u043D\u0435\u0433\u043E.\r\n\u041C\u0435\u0441\u0442\u043E \u043D\u0430
-    \u0441\u0442\u0443\u043B\u0435 \u0441\u043D\u043E\u0432\u0430 \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E!"
+  m_text: "\u041D\u0435\u0442 \u0441\u043E\u0441\u0443\u0434\u0430 \u043D\u0443\u0436\u043D\u043E\u0433\u043E
+    \u0446\u0432\u0435\u0442\u0430? \n\u041E\u0442\u043F\u0440\u0430\u0432\u044C
+    \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u043D\u0430 \u0441\u0442\u0443\u043B
+    \u2014 \u043E\u043D\u0430 \u043F\u043E\u0434\u043E\u0436\u0434\u0451\u0442.\r\n\u041F\u043E\u044F\u0432\u0438\u0442\u0441\u044F
+    \u043D\u0443\u0436\u043D\u044B\u0439 \u0441\u043E\u0441\u0443\u0434 \u2014 \n\u043D\u0430\u0436\u043C\u0438
+    \u043D\u0430 \u0447\u0430\u0441\u0442\u0438\u0446\u0443 \u0441\u043D\u043E\u0432\u0430."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
   m_sharedMaterial: {fileID: -8239524603538573936, guid: cb03c5f63525c81409a849e08e2beed2,
@@ -748775,12 +748636,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 45
+  m_fontSize: 55
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 45
+  m_fontSizeMax: 55
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -812583,7 +812444,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -827785,145 +827646,6 @@ Transform:
   - {fileID: 1769952985}
   m_Father: {fileID: 481627462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1441780790
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1441780791}
-  - component: {fileID: 1441780793}
-  - component: {fileID: 1441780792}
-  m_Layer: 5
-  m_Name: Text (TMP)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1441780791
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1441780790}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 565900206}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.09719849, y: -0.00064086914}
-  m_SizeDelta: {x: 277.8842, y: 205.57}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1441780792
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1441780790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439 \u0431\u043E\u043B\u044C\u0448\u043E\u0439
-    \u0441\u043E\u0441\u0443\u0434 \u0434\u043B\u044F \u0441\u043C\u0435\u0448\u0438\u0432\u0430\u043D\u0438\u044F
-    \u043C\u0430\u0433\u0438\u0438!\n\u0421\u0435\u0439\u0447\u0430\u0441 \u043D\u0443\u0436\u043D\u043E
-    \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u0442\u0430\u043A\u0438\u0435
-    \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
-  m_sharedMaterial: {fileID: -8239524603538573936, guid: cb03c5f63525c81409a849e08e2beed2,
-    type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4281642239
-  m_fontColor: {r: 1, g: 0.6745098, b: 0.20392157, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 25.7
-  m_fontSizeBase: 36
-  m_fontWeight: 400
-  m_enableAutoSizing: 1
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 1
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 1
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &1441780793
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1441780790}
-  m_CullTransparentMesh: 1
 --- !u!1 &1443282114
 GameObject:
   m_ObjectHideFlags: 0
@@ -869523,6 +869245,108 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1496256689}
   m_CullTransparentMesh: 1
+--- !u!1 &1497234060
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1497234061}
+  - component: {fileID: 1497234065}
+  - component: {fileID: 1497234064}
+  - component: {fileID: 1497234063}
+  - component: {fileID: 1497234062}
+  m_Layer: 5
+  m_Name: Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1497234061
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497234060}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1911582892}
+  m_Father: {fileID: 670545572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 93, y: -26}
+  m_SizeDelta: {x: 316.5677, y: 233.5472}
+  m_Pivot: {x: 1, y: 1}
+--- !u!225 &1497234062
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497234060}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1497234063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497234060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4a4a8a501098b84dbd946df229bc8da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1497234064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497234060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -612376512, guid: 120c74f36f893f549b451a1610667003, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1497234065
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497234060}
+  m_CullTransparentMesh: 1
 --- !u!1 &1498131283
 GameObject:
   m_ObjectHideFlags: 0
@@ -906762,7 +906586,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -963127,9 +962951,9 @@ RectTransform:
   m_Father: {fileID: 235467499}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 4.7457275}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1659265815
 MonoBehaviour:
@@ -1111828,6 +1111652,313 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1910591630}
   m_CullTransparentMesh: 1
+--- !u!1 &1911582891
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1911582892}
+  - component: {fileID: 1911582895}
+  - component: {fileID: 1911582894}
+  - component: {fileID: 1911582893}
+  m_Layer: 5
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1911582892
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911582891}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1497234061}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.07310486, y: 2.1404037}
+  m_SizeDelta: {x: 265.9081, y: 195.0241}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1911582893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911582891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f34f36451b093ee4c83ad4aa5459d2ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMPComponent: {fileID: 1911582894}
+  uniqueFontTMP: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
+  textLComponent: {fileID: 0}
+  info:
+    domainAutoLocalization: com
+    languages:
+      ru: 1
+      en: 1
+      tr: 1
+      az: 0
+      be: 0
+      he: 0
+      hy: 0
+      ka: 0
+      et: 0
+      fr: 0
+      kk: 0
+      ky: 0
+      lt: 0
+      lv: 0
+      ro: 0
+      tg: 0
+      tk: 0
+      uk: 0
+      uz: 0
+      es: 0
+      pt: 0
+      ar: 0
+      id: 0
+      ja: 0
+      it: 0
+      de: 0
+      hi: 0
+    fonts:
+      defaultFont: []
+      ru: []
+      en: []
+      tr: []
+      az: []
+      be: []
+      he: []
+      hy: []
+      ka: []
+      et: []
+      fr: []
+      kk: []
+      ky: []
+      lt: []
+      lv: []
+      ro: []
+      tg: []
+      tk: []
+      uk: []
+      uz: []
+      es: []
+      pt: []
+      ar: []
+      id: []
+      ja: []
+      it: []
+      de: []
+      hi: []
+    fontsTMP:
+      defaultFont: []
+      ru: []
+      en: []
+      tr: []
+      az: []
+      be: []
+      he: []
+      hy: []
+      ka: []
+      et: []
+      fr: []
+      kk: []
+      ky: []
+      lt: []
+      lv: []
+      ro: []
+      tg: []
+      tk: []
+      uk: []
+      uz: []
+      es: []
+      pt: []
+      ar: []
+      id: []
+      ja: []
+      it: []
+      de: []
+      hi: []
+    fontsSizeCorrect:
+      ru: 
+      en: 
+      tr: 
+      az: 
+      be: 
+      he: 
+      hy: 
+      ka: 
+      et: 
+      fr: 
+      kk: 
+      ky: 
+      lt: 
+      lv: 
+      ro: 
+      tg: 
+      tk: 
+      uk: 
+      uz: 
+      es: 
+      pt: 
+      ar: 
+      id: 
+      ja: 
+      it: 
+      de: 
+      hi: 
+  text: 
+  ru: "\u0426\u0435\u043B\u044C \u0443\u0440\u043E\u0432\u043D\u044F \u2014 \u044D\u0442\u0438
+    \u0446\u0432\u0435\u0442\u0430.\r\n\u0421\u043C\u0435\u0448\u0438\u0432\u0430\u0439
+    \u0438\u0445 \u0432 \u0431\u043E\u043B\u044C\u0448\u043E\u043C \u0441\u043E\u0441\u0443\u0434\u0435"
+  en: "Target colors \u2014 mix them in the big flask"
+  tr: "Hedef renkler \u2014 b\xFCy\xFCk \u015Fi\u015Fede kar\u0131\u015Ft\u0131r"
+  az: 
+  be: 
+  he: 
+  hy: 
+  ka: 
+  et: 
+  fr: 
+  kk: 
+  ky: 
+  lt: 
+  lv: 
+  ro: 
+  tg: 
+  tk: 
+  uk: 
+  uz: 
+  es: 
+  pt: 
+  ar: 
+  id: 
+  ja: 
+  it: 
+  de: 
+  hi: 
+  changeOnlyFont: 0
+  fontNumber: 0
+  uniqueFont: {fileID: 0}
+  additionalText: {fileID: 0}
+  textHeight: 20
+  processTranslateLabel: processing... 0/3 error
+  componentTextField: 1
+  countLang: 0
+--- !u!114 &1911582894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911582891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\u0426\u0435\u043B\u044C \u0443\u0440\u043E\u0432\u043D\u044F \u2014 \u044D\u0442\u0438
+    \u0446\u0432\u0435\u0442\u0430.\r\n\u0421\u043C\u0435\u0448\u0438\u0432\u0430\u0439
+    \u0438\u0445 \u0432 \u0431\u043E\u043B\u044C\u0448\u043E\u043C \u0441\u043E\u0441\u0443\u0434\u0435"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: cb03c5f63525c81409a849e08e2beed2, type: 2}
+  m_sharedMaterial: {fileID: -8239524603538573936, guid: cb03c5f63525c81409a849e08e2beed2,
+    type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4281642239
+  m_fontColor: {r: 1, g: 0.6745098, b: 0.20392157, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 31.2
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 70
+  m_fontStyle: 1
+  m_HorizontalAlignment: 16
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_enableWordWrapping: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 3.3060303, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1911582895
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911582891}
+  m_CullTransparentMesh: 1
 --- !u!1 &1914726931
 GameObject:
   m_ObjectHideFlags: 0
@@ -1214579,9 +1214710,9 @@ RectTransform:
   m_Father: {fileID: 1243782045}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 4.7457275}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2056140701
 MonoBehaviour:
@@ -1214611,7 +1214742,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
